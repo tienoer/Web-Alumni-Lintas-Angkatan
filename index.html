@@ -1,0 +1,3068 @@
+```react
+import React, { useState, useMemo, useRef } from 'react';
+import {
+  Users,
+  Calendar,
+  Image as ImageIcon,
+  BookOpen,
+  ShieldCheck,
+  Search,
+  Plus,
+  Share2,
+  Edit3,
+  Trash2,
+  Flag,
+  CheckCircle2,
+  X,
+  MapPin,
+  Clock,
+  Building2,
+  GraduationCap,
+  Lock,
+  Unlock,
+  Phone,
+  Mail,
+  Upload,
+  Crop,
+  AlertTriangle,
+  Sparkles,
+  Megaphone,
+  Menu,
+  ChevronRight,
+  UserCheck,
+  Database
+} from 'lucide-react';
+
+// ============================================================================
+// KOMPONEN BRANDING & VISUAL UTAMA
+// ============================================================================
+
+const SchoolLogo = ({ size = 44, className = '' }) => {
+  const candidates = [
+    'https://iili.io/oozgad7.png',
+    '/1001952294_2.png',
+    '/1001952294.png'
+  ];
+  const [srcIndex, setSrcIndex] = useState(0);
+  const exhausted = srcIndex >= candidates.length;
+
+  return (
+    <div
+      className={`inline-flex items-center justify-center rounded-full bg-gradient-to-br from-[#0B1F3A] via-[#13335E] to-[#0B1F3A] border-2 border-[#D4AF37] shadow-md select-none shrink-0 overflow-hidden ${className}`}
+      style={{ width: size, height: size }}
+      title="Logo ALUMNI SMP NEGERI 1 CISAGA"
+    >
+      {!exhausted ? (
+        <img
+          src={candidates[srcIndex]}
+          alt="Logo ALUMNI SMP NEGERI 1 CISAGA"
+          onError={() => setSrcIndex((prev) => prev + 1)}
+          className="w-full h-full object-cover"
+        />
+      ) : (
+        <div className="w-full h-full flex flex-col items-center justify-center text-center leading-none p-1">
+          <span className="text-[9px] font-extrabold text-[#F3D46B] tracking-tight">ALUMNI</span>
+          <span className="text-[8px] font-bold text-white mt-0.5">CISAGA</span>
+        </div>
+      )}
+    </div>
+  );
+};
+
+const DeveloperAvatar = ({ size = 56, className = '' }) => {
+  const candidates = [
+    'https://iili.io/oozrQcB.png',
+    '/1001951461_2.png',
+    '/1001951461.png'
+  ];
+  const [srcIndex, setSrcIndex] = useState(0);
+  const exhausted = srcIndex >= candidates.length;
+
+  return (
+    <div
+      className={`inline-flex items-center justify-center rounded-full bg-[#13335E] border-2 border-[#D4AF37] shadow-md select-none shrink-0 overflow-hidden ${className}`}
+      style={{ width: size, height: size }}
+      title="Foto Pengembang: Eti, S.Pd.SD"
+    >
+      {!exhausted ? (
+        <img
+          src={candidates[srcIndex]}
+          alt="Foto Pengembang Eti, S.Pd.SD"
+          onError={() => setSrcIndex((prev) => prev + 1)}
+          className="w-full h-full object-cover object-top"
+        />
+      ) : (
+        <span className="font-extrabold text-[#F3D46B] text-sm">ES</span>
+      )}
+    </div>
+  );
+};
+
+const SchoolBuildingBanner = ({ className = '' }) => (
+  <div className={`relative w-full overflow-hidden rounded-2xl border border-[#D4AF37]/40 bg-[#0B1F3A] ${className}`}>
+    <svg
+      viewBox="0 0 1200 500"
+      className="w-full h-full object-cover"
+      preserveAspectRatio="xMidYMid slice"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#08172C" />
+          <stop offset="60%" stopColor="#12325C" />
+          <stop offset="100%" stopColor="#1E4B85" />
+        </linearGradient>
+        <linearGradient id="goldSun" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#F6E08E" />
+          <stop offset="100%" stopColor="#C59B27" />
+        </linearGradient>
+      </defs>
+      <rect width="1200" height="500" fill="url(#skyGrad)" />
+      <path d="M0 320 Q280 230 620 305 T1200 270 L1200 500 L0 500 Z" fill="#0E2647" opacity="0.85" />
+      <path d="M0 355 Q360 285 740 340 T1200 315 L1200 500 L0 500 Z" fill="#13345E" />
+      <circle cx="960" cy="120" r="70" fill="url(#goldSun)" opacity="0.16" />
+      <rect x="0" y="385" width="1200" height="115" fill="#182B44" />
+      <polygon points="340,395 860,395 960,500 240,500" fill="#233C5C" />
+      <rect x="596" y="395" width="8" height="105" fill="#D4AF37" opacity="0.55" />
+      <rect x="220" y="225" width="760" height="165" rx="4" fill="#F8FAFC" />
+      <polygon points="195,225 600,145 1005,225" fill="#8B261D" />
+      <polygon points="210,225 600,155 990,225" fill="#A63227" />
+      <rect x="460" y="182" width="280" height="42" rx="4" fill="#0B1F3A" stroke="#D4AF37" strokeWidth="2.5" />
+      <text x="600" y="200" textAnchor="middle" fill="#F3D46B" fontSize="13" fontWeight="bold" letterSpacing="2">
+        SMP NEGERI 1 CISAGA
+      </text>
+      <text x="600" y="216" textAnchor="middle" fill="#FFFFFF" fontSize="10" letterSpacing="1.5">
+        KABUPATEN CIAMIS • JAWA BARAT
+      </text>
+      {[255, 315, 375, 435, 685, 745, 805, 865].map((xPos, idx) => (
+        <g key={idx}>
+          <rect x={xPos} y="255" width="38" height="52" rx="3" fill="#0F294A" stroke="#CBD5E1" strokeWidth="2" />
+          <line x1={xPos + 19} y1="255" x2={xPos + 19} y2="307" stroke="#94A3B8" strokeWidth="1.5" />
+          <line x1={xPos} y1="281" x2={xPos + 38} y2="281" stroke="#94A3B8" strokeWidth="1.5" />
+          <rect x={xPos} y="325" width="38" height="65" rx="2" fill="#1E3A5F" />
+        </g>
+      ))}
+      <rect x="555" y="265" width="90" height="125" rx="3" fill="#0B1F3A" stroke="#D4AF37" strokeWidth="2" />
+      <line x1="160" y1="210" x2="160" y2="390" stroke="#E2E8F0" strokeWidth="4" />
+      <rect x="162" y="216" width="54" height="17" fill="#DC2626" />
+      <rect x="162" y="233" width="54" height="17" fill="#FFFFFF" />
+    </svg>
+    <div className="absolute bottom-3 left-3 bg-[#0B1F3A]/85 backdrop-blur-xs text-amber-200 text-xs px-3 py-1.5 rounded-full border border-[#D4AF37]/40 flex items-center gap-1.5">
+      <Building2 className="w-3.5 h-3.5 text-[#D4AF37]" />
+      <span>Gedung SMP Negeri 1 Cisaga • Kab. Ciamis</span>
+    </div>
+  </div>
+);
+
+// ============================================================================
+// DATA AWAL (BERLABEL DEMO UNTUK DEMONSTRASI INTERAKTIF)
+// ============================================================================
+
+const INITIAL_COHORTS = [
+  {
+    id: 'coh-2008',
+    graduation_year: 2008,
+    title: 'Angkatan 2008',
+    description: 'Generasi solid yang mengukir banyak prestasi olahraga dan seni di Cisaga.',
+    group_photo_url: null,
+    group_photo_caption: 'Reuni Mini Angkatan 2008 di Taman Cisaga (DEMO)'
+  },
+  {
+    id: 'coh-2012',
+    graduation_year: 2012,
+    title: 'Angkatan 2012',
+    description: 'Wadah silaturahmi alumni 2012 yang tersebar di Ciamis, Banjar, Bandung, dan perantauan.',
+    group_photo_url: null,
+    group_photo_caption: 'Foto Bersama Perpisahan & Silaturahmi 2012 (DEMO)'
+  },
+  {
+    id: 'coh-2016',
+    graduation_year: 2016,
+    title: 'Angkatan 2016',
+    description: 'Komunitas alumni muda penuh semangat kolaborasi dan bakti sosial almamater.',
+    group_photo_url: null,
+    group_photo_caption: 'Kumpul Bareng Alumni 2016 (DEMO)'
+  }
+];
+
+const INITIAL_PROFILES = [
+  {
+    id: 'prof-1',
+    user_id: 'demo-user-1',
+    full_name: 'Rizky Pratama Putra (DEMO)',
+    graduation_year: 2012,
+    last_class: 'IX-A',
+    domicile: 'Kota Banjar, Jawa Barat',
+    occupation: 'Software Engineer',
+    whatsapp: '0812-3456-7890',
+    email: 'rizky.demo@example.com',
+    social_media: '@rizky.cisaga12',
+    share_whatsapp: false,
+    share_email: false,
+    consent_given: true,
+    story: 'Paling ingat lari pagi mengelilingi area sekolah dan jajan batagor di depan gerbang sepulang sekolah.',
+    avatar_url: null,
+    avatar_initials: 'RP',
+    avatar_color: 'bg-[#13335E] text-[#F3D46B]',
+    created_at: '2026-11-20T09:00:00Z'
+  },
+  {
+    id: 'prof-2',
+    user_id: 'demo-user-2',
+    full_name: 'Nadia Kusuma Wardani (DEMO)',
+    graduation_year: 2016,
+    last_class: 'IX-C',
+    domicile: 'Kab. Ciamis, Jawa Barat',
+    occupation: 'Apoteker Klinik',
+    whatsapp: '0852-9876-5432',
+    email: 'nadia.demo@example.com',
+    social_media: '@nadiakw_',
+    share_whatsapp: true,
+    share_email: false,
+    consent_given: true,
+    story: 'Kegiatan pramuka dan lomba antar kelas selalu jadi momen paling ditunggu setiap semester.',
+    avatar_url: null,
+    avatar_initials: 'NK',
+    avatar_color: 'bg-[#1E4B85] text-white',
+    created_at: '2026-11-25T14:30:00Z'
+  },
+  {
+    id: 'prof-3',
+    user_id: 'demo-user-3',
+    full_name: 'Hendra Gunawan (DEMO)',
+    graduation_year: 2008,
+    last_class: 'IX-B',
+    domicile: 'Bandung, Jawa Barat',
+    occupation: 'Wiraswasta / Kopi & Kuliner',
+    whatsapp: '0813-2222-8899',
+    email: 'hendra.demo@example.com',
+    social_media: 'Hendra Gunawan',
+    share_whatsapp: false,
+    share_email: true,
+    consent_given: true,
+    story: 'Persahabatan sejak bangku SMP membuat kami tetap saling mendukung hingga dewasa.',
+    avatar_url: null,
+    avatar_initials: 'HG',
+    avatar_color: 'bg-[#0B1F3A] text-amber-300',
+    created_at: '2026-11-28T11:15:00Z'
+  }
+];
+
+const INITIAL_GALLERY = [
+  {
+    id: 'gal-1',
+    title: 'Kenangan Upacara & Kegiatan Sekolah (DEMO)',
+    category: 'Foto Masa Sekolah',
+    graduation_year: 2012,
+    caption: 'Suasana pagi penuh semangat di halaman SMP Negeri 1 Cisaga sebelum jam pelajaran dimulai.',
+    uploaded_by: 'Rizky Pratama Putra (DEMO)',
+    is_hidden: false,
+    created_at: '2026-11-18'
+  },
+  {
+    id: 'gal-2',
+    title: 'Silaturahmi Lintas Angkatan Cisaga (DEMO)',
+    category: 'Pertemuan Lintas Angkatan',
+    graduation_year: null,
+    caption: 'Berbagi cerita lintas generasi dari senior hingga junior dalam suasana hangat kekeluargaan.',
+    uploaded_by: 'Hendra Gunawan (DEMO)',
+    is_hidden: false,
+    created_at: '2026-11-22'
+  },
+  {
+    id: 'gal-3',
+    title: 'Temu Kangen & Bakti Sosial Alumni (DEMO)',
+    category: 'Foto Kegiatan',
+    graduation_year: 2016,
+    caption: 'Kolaborasi alumni berbagi manfaat untuk adik-adik kelas dan lingkungan sekitar.',
+    uploaded_by: 'Nadia Kusuma Wardani (DEMO)',
+    is_hidden: false,
+    created_at: '2026-11-29'
+  }
+];
+
+const INITIAL_STORIES = [
+  {
+    id: 'str-1',
+    author_id: 'demo-user-1',
+    author_name: 'Rizky Pratama Putra (DEMO)',
+    graduation_year: 2012,
+    category: 'Kenangan Masa Sekolah',
+    title: 'Drama Menjelang Ujian & Tawa di Ruang Kelas IX-A',
+    content:
+      'Masih teringat jelas bagaimana kami belajar kelompok sore hari, saling pinjam catatan, lalu menutupnya dengan canda tawa di sepanjang jalan Cisaga. Nilai akademik penting, tapi persahabatan di SMPN 1 Cisaga adalah bekal paling berharga.',
+    created_at: '2026-11-21'
+  },
+  {
+    id: 'str-2',
+    author_id: 'demo-user-2',
+    author_name: 'Nadia Kusuma Wardani (DEMO)',
+    graduation_year: 2016,
+    category: 'Pesan untuk Teman Seangkatan',
+    title: 'Apa Kabar Teman-Teman Angkatan 2016?',
+    content:
+      'Di mana pun kalian berada sekarang—baik di Ciamis, kota besar, maupun luar negeri—semoga selalu sehat dan sukses. Yuk ramaikan portal ini agar kita bisa merencanakan reuni yang lebih hangat!',
+    created_at: '2026-11-26'
+  }
+];
+
+const INITIAL_EVENTS = [
+  {
+    id: 'evt-1',
+    title: 'Silaturahmi & Reuni Akbar Lintas Angkatan SMPN 1 Cisaga (DEMO)',
+    event_date: '2027-01-17',
+    event_time: '08:30 WIB - Selesai',
+    location: 'Kampus SMP Negeri 1 Cisaga, Kec. Cisaga, Kab. Ciamis',
+    organizer: 'Panitia Keluarga Besar Alumni SMPN 1 Cisaga',
+    description:
+      'Temu kangen lintas generasi, ramah tamah bersama guru purna bakti/aktif, pentas seni alumni, serta penggalangan dana sosial almamater.',
+    photo_caption: 'Dokumentasi persiapan & lokasi kegiatan reuni (DEMO)'
+  },
+  {
+    id: 'evt-2',
+    title: 'Bakti Sosial & Santunan Pelajar Berprestasi (DEMO)',
+    event_date: '2027-02-14',
+    event_time: '09:00 WIB - 12:00 WIB',
+    location: 'Aula SMP Negeri 1 Cisaga',
+    organizer: 'Bidang Sosial & Kepedulian Alumni',
+    description:
+      'Penyerahan paket perlengkapan sekolah dan beasiswa motivasi bagi siswa-siswi berprestasi yang membutuhkan.',
+    photo_caption: 'Dokumentasi program sosial alumni (DEMO)'
+  }
+];
+
+const INITIAL_ANNOUNCEMENTS = [
+  {
+    id: 'ann-1',
+    title: 'Pembukaan Portal Digital Resmi Alumni SMPN 1 Cisaga',
+    content:
+      'Seluruh alumni dari berbagai angkatan kini dapat mendaftarkan profil mandiri, menambahkan tahun angkatan baru jika belum tersedia, serta berbagi foto dan cerita kenangan.',
+    date: '2026-12-01',
+    pinned: true
+  },
+  {
+    id: 'ann-2',
+    title: 'Imbauan Keamanan & Privasi Data Alumni',
+    content:
+      'Demi kenyamanan bersama, nomor WhatsApp dan email bersifat privat secara bawaan. Alumni dapat mengatur visibilitas kontak di halaman profil masing-masing.',
+    date: '2026-12-03',
+    pinned: false
+  }
+];
+
+const INITIAL_REPORTS = [
+  {
+    id: 'rep-1',
+    target_type: 'Galeri',
+    target_title: 'Kenangan Upacara & Kegiatan Sekolah (DEMO)',
+    reason: 'Uji coba moderasi konten oleh pengguna (DEMO)',
+    status: 'Menunggu Tinjauan',
+    created_at: '2026-12-02'
+  }
+];
+
+const INITIAL_ADMINS = [
+  { id: 'adm-1', email: 'superadmin.cisaga@example.com', name: 'Koordinator Pusat (DEMO)', role: 'Super Admin', active: true },
+  { id: 'adm-2', email: 'pengelola.angkatan@example.com', name: 'Tim Data & Galeri (DEMO)', role: 'Admin Pengelola', active: true }
+];
+
+// ============================================================================
+// APLIKASI UTAMA: ALUMNI SMPN 1 CISAGA
+// ============================================================================
+
+export default function App() {
+  const [activePage, setActivePage] = useState('home');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const [currentUser, setCurrentUser] = useState({
+    id: 'demo-user-1',
+    email: 'rizky.demo@example.com',
+    name: 'Rizky Pratama Putra (DEMO)',
+    isAuthenticated: true,
+    authMethod: 'Magic Link / Email OTP (Simulasi)'
+  });
+
+  const [cohorts, setCohorts] = useState(INITIAL_COHORTS);
+  const [profiles, setProfiles] = useState(INITIAL_PROFILES);
+  const [gallery, setGallery] = useState(INITIAL_GALLERY);
+  const [stories, setStories] = useState(INITIAL_STORIES);
+  const [events, setEvents] = useState(INITIAL_EVENTS);
+  const [announcements, setAnnouncements] = useState(INITIAL_ANNOUNCEMENTS);
+  const [reports, setReports] = useState(INITIAL_REPORTS);
+  const [admins, setAdmins] = useState(INITIAL_ADMINS);
+
+  const [selectedCohortYear, setSelectedCohortYear] = useState('ALL');
+  const [cohortSearchQuery, setCohortSearchQuery] = useState('');
+  const [newCohortYearInput, setNewCohortYearInput] = useState('');
+  const [newCohortDescInput, setNewCohortDescInput] = useState('');
+
+  const [selectedProfileId, setSelectedProfileId] = useState('prof-1');
+  const [isEditingProfile, setIsEditingProfile] = useState(false);
+  const [editProfileForm, setEditProfileForm] = useState(null);
+
+  const [regForm, setRegForm] = useState({
+    full_name: '',
+    graduation_year_mode: 'existing',
+    graduation_year: '2012',
+    custom_graduation_year: '',
+    last_class: '',
+    domicile: '',
+    occupation: '',
+    whatsapp: '',
+    email: '',
+    social_media: '',
+    story: '',
+    share_whatsapp: false,
+    share_email: false,
+    consent_given: false,
+    photo_preview: null,
+    photo_file_name: '',
+    photo_cropped: false
+  });
+  const [regError, setRegError] = useState('');
+  const [regSuccess, setRegSuccess] = useState('');
+  const fileInputRef = useRef(null);
+
+  const [galleryFilterCategory, setGalleryFilterCategory] = useState('Semua');
+  const [galleryFilterYear, setGalleryFilterYear] = useState('ALL');
+  const [newGalleryTitle, setNewGalleryTitle] = useState('');
+  const [newGalleryCategory, setNewGalleryCategory] = useState('Foto Masa Sekolah');
+  const [newGalleryYear, setNewGalleryYear] = useState('2012');
+  const [newGalleryCaption, setNewGalleryCaption] = useState('');
+  const [newGalleryPhotoPreview, setNewGalleryPhotoPreview] = useState(null);
+
+  const [newStoryTitle, setNewStoryTitle] = useState('');
+  const [newStoryCategory, setNewStoryCategory] = useState('Kenangan Masa Sekolah');
+  const [newStoryYear, setNewStoryYear] = useState('2012');
+  const [newStoryContent, setNewStoryContent] = useState('');
+  const [editingStoryId, setEditingStoryId] = useState(null);
+
+  const [adminLoggedIn, setAdminLoggedIn] = useState(true);
+  const [adminActiveRole, setAdminActiveRole] = useState('Super Admin');
+  const [adminOtpEmail, setAdminOtpEmail] = useState('superadmin.cisaga@example.com');
+  const [adminOtpSent, setAdminOtpSent] = useState(false);
+  const [newEventTitle, setNewEventTitle] = useState('');
+  const [newEventDate, setNewEventDate] = useState('');
+  const [newEventLocation, setNewEventLocation] = useState('');
+  const [newEventOrganizer, setNewEventOrganizer] = useState('');
+  const [newEventDesc, setNewEventDesc] = useState('');
+  const [newAnnTitle, setNewAnnTitle] = useState('');
+  const [newAnnContent, setNewAnnContent] = useState('');
+  const [newAdminEmail, setNewAdminEmail] = useState('');
+  const [newAdminRole, setNewAdminRole] = useState('Admin Pengelola');
+
+  const [toast, setToast] = useState(null);
+  const showToast = (message, type = 'success') => {
+    setToast({ message, type });
+    setTimeout(() => setToast(null), 4200);
+  };
+
+  const [reportModal, setReportModal] = useState(null);
+  const [reportReason, setReportReason] = useState('');
+
+  const sortedCohorts = useMemo(
+    () => [...cohorts].sort((a, b) => b.graduation_year - a.graduation_year),
+    [cohorts]
+  );
+
+  const cohortCounts = useMemo(() => {
+    const map = {};
+    profiles.forEach((p) => {
+      map[p.graduation_year] = (map[p.graduation_year] || 0) + 1;
+    });
+    return map;
+  }, [profiles]);
+
+  const latestAlumni = useMemo(
+    () => [...profiles].sort((a, b) => new Date(b.created_at) - new Date(a.created_at)),
+    [profiles]
+  );
+
+  const filteredCohorts = useMemo(() => {
+    return sortedCohorts.filter((c) => {
+      const matchYear = selectedCohortYear === 'ALL' || String(c.graduation_year) === String(selectedCohortYear);
+      const matchSearch =
+        !cohortSearchQuery.trim() ||
+        String(c.graduation_year).includes(cohortSearchQuery.trim()) ||
+        c.title.toLowerCase().includes(cohortSearchQuery.toLowerCase());
+      return matchYear && matchSearch;
+    });
+  }, [sortedCohorts, selectedCohortYear, cohortSearchQuery]);
+
+  const activeProfile = useMemo(
+    () => profiles.find((p) => p.id === selectedProfileId) || profiles[0],
+    [profiles, selectedProfileId]
+  );
+
+  const visibleGallery = useMemo(() => {
+    return gallery.filter((item) => {
+      if (item.is_hidden && !adminLoggedIn) return false;
+      const matchCat = galleryFilterCategory === 'Semua' || item.category === galleryFilterCategory;
+      const matchYear =
+        galleryFilterYear === 'ALL' ||
+        (galleryFilterYear === 'CROSS' ? item.graduation_year === null : String(item.graduation_year) === galleryFilterYear);
+      return matchCat && matchYear;
+    });
+  }, [gallery, galleryFilterCategory, galleryFilterYear, adminLoggedIn]);
+
+  const ensureCohortExists = (yearNum, customDesc = '') => {
+    const parsedYear = Number(yearNum);
+    if (!parsedYear || parsedYear < 1960 || parsedYear > 2100) return false;
+    const exists = cohorts.some((c) => Number(c.graduation_year) === parsedYear);
+    if (!exists) {
+      const newCoh = {
+        id: `coh-${parsedYear}-${Date.now()}`,
+        graduation_year: parsedYear,
+        title: `Angkatan ${parsedYear}`,
+        description:
+          customDesc.trim() ||
+          `Halaman resmi keluarga besar alumni SMP Negeri 1 Cisaga tahun kelulusan ${parsedYear}.`,
+        group_photo_url: null,
+        group_photo_caption: `Dokumentasi kebersamaan Angkatan ${parsedYear}`
+      };
+      setCohorts((prev) => [...prev, newCoh]);
+    }
+    return true;
+  };
+
+  const handleAddCohortManual = (e) => {
+    e.preventDefault();
+    const yr = parseInt(newCohortYearInput, 10);
+    if (!yr || yr < 1965 || yr > 2050) {
+      showToast('Masukkan tahun kelulusan yang valid (misal: 2015 atau 2024).', 'error');
+      return;
+    }
+    if (cohorts.some((c) => Number(c.graduation_year) === yr)) {
+      showToast(`Angkatan ${yr} sudah tersedia di sistem.`, 'error');
+      setSelectedCohortYear(String(yr));
+      return;
+    }
+    ensureCohortExists(yr, newCohortDescInput);
+    setNewCohortYearInput('');
+    setNewCohortDescInput('');
+    setSelectedCohortYear(String(yr));
+    showToast(`Angkatan ${yr} berhasil ditambahkan dan halaman angkatan otomatis dibuat!`);
+  };
+
+  const handlePhotoSelect = (e) => {
+    const file = e.target.files?.[0];
+    setRegError('');
+    if (!file) return;
+
+    const validTypes = ['image/jpeg', 'image/png', 'image/webp'];
+    if (!validTypes.includes(file.type)) {
+      setRegError('Format gambar tidak didukung. Gunakan JPG, PNG, atau WEBP.');
+      return;
+    }
+
+    const maxSizeBytes = 3 * 1024 * 1024;
+    if (file.size > maxSizeBytes) {
+      setRegError('Ukuran foto terlalu besar. Maksimal 3 MB agar cepat dibuka di HP.');
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      setRegForm((prev) => ({
+        ...prev,
+        photo_preview: reader.result,
+        photo_file_name: file.name,
+        photo_cropped: false
+      }));
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleApplySquareCrop = () => {
+    if (!regForm.photo_preview) return;
+    setRegForm((prev) => ({ ...prev, photo_cropped: true }));
+    showToast('Foto disesuaikan ke rasio persegi (1:1) siap disimpan.');
+  };
+
+  const handleRegisterAlumni = (e) => {
+    e.preventDefault();
+    setRegError('');
+    setRegSuccess('');
+
+    if (!currentUser?.isAuthenticated) {
+      setRegError('Silakan gunakan sesi akun aktif terlebih dahulu untuk mendaftar.');
+      return;
+    }
+
+    const finalYear =
+      regForm.graduation_year_mode === 'new'
+        ? parseInt(regForm.custom_graduation_year, 10)
+        : parseInt(regForm.graduation_year, 10);
+
+    if (!regForm.full_name.trim()) {
+      setRegError('Nama lengkap wajib diisi.');
+      return;
+    }
+    if (!finalYear || finalYear < 1965 || finalYear > 2050) {
+      setRegError('Tahun kelulusan wajib diisi dengan tahun yang valid.');
+      return;
+    }
+    if (!regForm.photo_preview) {
+      setRegError('Foto profil wajib diunggah sebelum menyimpan pendaftaran.');
+      return;
+    }
+    if (!regForm.consent_given) {
+      setRegError('Centang persetujuan penggunaan data dan foto untuk melanjutkan.');
+      return;
+    }
+
+    const duplicateSameAccount = profiles.some(
+      (p) =>
+        p.user_id === currentUser.id &&
+        p.full_name.trim().toLowerCase() === regForm.full_name.trim().toLowerCase() &&
+        Number(p.graduation_year) === finalYear
+    );
+    if (duplicateSameAccount) {
+      setRegError('Akun ini sudah mendaftarkan profil yang sama untuk angkatan tersebut.');
+      return;
+    }
+
+    ensureCohortExists(finalYear);
+
+    const initials = regForm.full_name
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((s) => s[0]?.toUpperCase() || '')
+      .join('');
+
+    const newProfile = {
+      id: `prof-${Date.now()}`,
+      user_id: currentUser.id,
+      full_name: regForm.full_name.trim(),
+      graduation_year: finalYear,
+      last_class: regForm.last_class.trim() || '-',
+      domicile: regForm.domicile.trim() || '',
+      occupation: regForm.occupation.trim() || '',
+      whatsapp: regForm.whatsapp.trim(),
+      email: regForm.email.trim() || currentUser.email,
+      social_media: regForm.social_media.trim(),
+      share_whatsapp: regForm.share_whatsapp,
+      share_email: regForm.share_email,
+      consent_given: true,
+      story: regForm.story.trim(),
+      avatar_url: regForm.photo_preview,
+      avatar_initials: initials || 'AL',
+      avatar_color: 'bg-[#0B1F3A] text-[#F3D46B]',
+      created_at: new Date().toISOString()
+    };
+
+    setProfiles((prev) => [newProfile, ...prev]);
+    setSelectedProfileId(newProfile.id);
+    setSelectedCohortYear(String(finalYear));
+    setRegSuccess(
+      `Pendaftaran berhasil! Profil ${newProfile.full_name} langsung tersimpan dan tampil di Angkatan ${finalYear}.`
+    );
+    showToast(`Selamat bergabung, ${newProfile.full_name}! Profil langsung tampil di Angkatan ${finalYear}.`);
+
+    setRegForm({
+      full_name: '',
+      graduation_year_mode: 'existing',
+      graduation_year: String(finalYear),
+      custom_graduation_year: '',
+      last_class: '',
+      domicile: '',
+      occupation: '',
+      whatsapp: '',
+      email: '',
+      social_media: '',
+      story: '',
+      share_whatsapp: false,
+      share_email: false,
+      consent_given: false,
+      photo_preview: null,
+      photo_file_name: '',
+      photo_cropped: false
+    });
+  };
+
+  const canEditProfile = (profile) =>
+    Boolean(currentUser?.isAuthenticated && profile && profile.user_id === currentUser.id);
+
+  const startEditingProfile = (profile) => {
+    if (!canEditProfile(profile)) {
+      showToast('Anda hanya dapat mengedit profil milik akun Anda sendiri.', 'error');
+      return;
+    }
+    setEditProfileForm({ ...profile });
+    setIsEditingProfile(true);
+  };
+
+  const saveEditedProfile = (e) => {
+    e.preventDefault();
+    if (!editProfileForm || !canEditProfile(editProfileForm)) return;
+
+    setProfiles((prev) =>
+      prev.map((p) => (p.id === editProfileForm.id ? { ...p, ...editProfileForm } : p))
+    );
+    setIsEditingProfile(false);
+    setEditProfileForm(null);
+    showToast('Profil alumni berhasil diperbarui.');
+  };
+
+  const handleDeleteOwnProfile = (profileId) => {
+    const target = profiles.find((p) => p.id === profileId);
+    if (!target || !canEditProfile(target)) {
+      showToast('Akses ditolak: hanya pemilik profil yang dapat menghapus data ini.', 'error');
+      return;
+    }
+    const remaining = profiles.filter((p) => p.id !== profileId);
+    setProfiles(remaining);
+    setIsEditingProfile(false);
+    if (remaining[0]) setSelectedProfileId(remaining[0].id);
+    showToast('Data profil alumni telah dihapus.');
+  };
+
+  const handleShareProfile = (profile) => {
+    const shareText = `Profil Alumni SMPN 1 Cisaga: ${profile.full_name} (Angkatan ${profile.graduation_year}) — "Satu Almamater, Beribu Kenangan, Tetap Bersaudara."`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(shareText).catch(() => {});
+    }
+    showToast('Tautan & ringkasan profil siap dibagikan ke teman alumni.');
+  };
+
+  const handleGalleryPhotoUpload = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+      showToast('Gunakan file gambar JPG, PNG, atau WEBP.', 'error');
+      return;
+    }
+    if (file.size > 4 * 1024 * 1024) {
+      showToast('Ukuran foto galeri maksimal 4 MB.', 'error');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => setNewGalleryPhotoPreview(reader.result);
+    reader.readAsDataURL(file);
+  };
+
+  const handleAddGalleryItem = (e) => {
+    e.preventDefault();
+    if (!newGalleryTitle.trim() || !newGalleryCaption.trim()) {
+      showToast('Judul dan keterangan foto wajib diisi.', 'error');
+      return;
+    }
+    const yr =
+      newGalleryCategory === 'Pertemuan Lintas Angkatan' || newGalleryYear === 'ALL'
+        ? null
+        : parseInt(newGalleryYear, 10);
+
+    const item = {
+      id: `gal-${Date.now()}`,
+      title: newGalleryTitle.trim(),
+      category: newGalleryCategory,
+      graduation_year: yr,
+      caption: newGalleryCaption.trim(),
+      photo_url: newGalleryPhotoPreview || null,
+      uploaded_by: currentUser?.name || 'Alumni SMPN 1 Cisaga',
+      is_hidden: false,
+      created_at: new Date().toISOString().slice(0, 10)
+    };
+
+    setGallery((prev) => [item, ...prev]);
+    setNewGalleryTitle('');
+    setNewGalleryCaption('');
+    setNewGalleryPhotoPreview(null);
+    showToast('Foto kenangan berhasil diunggah dan langsung tampil di galeri!');
+  };
+
+  const handleSaveStory = (e) => {
+    e.preventDefault();
+    if (!newStoryTitle.trim() || !newStoryContent.trim()) {
+      showToast('Judul dan isi cerita wajib diisi.', 'error');
+      return;
+    }
+    if (editingStoryId) {
+      setStories((prev) =>
+        prev.map((s) =>
+          s.id === editingStoryId && s.author_id === currentUser.id
+            ? {
+                ...s,
+                title: newStoryTitle.trim(),
+                category: newStoryCategory,
+                graduation_year: parseInt(newStoryYear, 10) || s.graduation_year,
+                content: newStoryContent.trim()
+              }
+            : s
+        )
+      );
+      setEditingStoryId(null);
+      showToast('Cerita alumni berhasil diperbarui.');
+    } else {
+      const storyObj = {
+        id: `str-${Date.now()}`,
+        author_id: currentUser.id,
+        author_name: currentUser.name,
+        graduation_year: parseInt(newStoryYear, 10) || 2012,
+        category: newStoryCategory,
+        title: newStoryTitle.trim(),
+        content: newStoryContent.trim(),
+        created_at: new Date().toISOString().slice(0, 10)
+      };
+      setStories((prev) => [storyObj, ...prev]);
+      showToast('Cerita kenangan berhasil dipublikasikan!');
+    }
+    setNewStoryTitle('');
+    setNewStoryContent('');
+  };
+
+  const handleEditStory = (story) => {
+    if (story.author_id !== currentUser.id) {
+      showToast('Anda hanya dapat mengedit cerita milik sendiri.', 'error');
+      return;
+    }
+    setEditingStoryId(story.id);
+    setNewStoryTitle(story.title);
+    setNewStoryCategory(story.category);
+    setNewStoryYear(String(story.graduation_year));
+    setNewStoryContent(story.content);
+  };
+
+  const handleDeleteStory = (story) => {
+    if (story.author_id !== currentUser.id && !adminLoggedIn) {
+      showToast('Tidak memiliki izin menghapus cerita ini.', 'error');
+      return;
+    }
+    setStories((prev) => prev.filter((s) => s.id !== story.id));
+    showToast('Cerita berhasil dihapus.');
+  };
+
+  const handleSubmitReport = (e) => {
+    e.preventDefault();
+    if (!reportReason.trim() || !reportModal) return;
+    setReports((prev) => [
+      {
+        id: `rep-${Date.now()}`,
+        target_type: reportModal.type,
+        target_title: reportModal.title,
+        reason: reportReason.trim(),
+        status: 'Menunggu Tinjauan',
+        created_at: new Date().toISOString().slice(0, 10)
+      },
+      ...prev
+    ]);
+    setReportReason('');
+    setReportModal(null);
+    showToast('Laporan konten terkirim ke tim moderasi admin.');
+  };
+
+  const handleAddEvent = (e) => {
+    e.preventDefault();
+    if (!newEventTitle.trim() || !newEventDate || !newEventLocation.trim()) {
+      showToast('Lengkapi nama kegiatan, tanggal, dan lokasi reuni.', 'error');
+      return;
+    }
+    setEvents((prev) => [
+      {
+        id: `evt-${Date.now()}`,
+        title: newEventTitle.trim(),
+        event_date: newEventDate,
+        event_time: '08:30 WIB - Selesai',
+        location: newEventLocation.trim(),
+        organizer: newEventOrganizer.trim() || 'Panitia Keluarga Besar Alumni SMPN 1 Cisaga',
+        description: newEventDesc.trim() || 'Agenda silaturahmi keluarga besar alumni SMPN 1 Cisaga.',
+        photo_caption: 'Dokumentasi kegiatan reuni'
+      },
+      ...prev
+    ]);
+    setNewEventTitle('');
+    setNewEventDate('');
+    setNewEventLocation('');
+    setNewEventOrganizer('');
+    setNewEventDesc('');
+    showToast('Agenda reuni baru berhasil ditambahkan.');
+  };
+
+  const handleAddAnnouncement = (e) => {
+    e.preventDefault();
+    if (!newAnnTitle.trim() || !newAnnContent.trim()) {
+      showToast('Judul dan isi pengumuman wajib diisi.', 'error');
+      return;
+    }
+    setAnnouncements((prev) => [
+      {
+        id: `ann-${Date.now()}`,
+        title: newAnnTitle.trim(),
+        content: newAnnContent.trim(),
+        date: new Date().toISOString().slice(0, 10),
+        pinned: true
+      },
+      ...prev
+    ]);
+    setNewAnnTitle('');
+    setNewAnnContent('');
+    showToast('Pengumuman resmi berhasil dipublikasikan.');
+  };
+
+  const handleAddAdminRole = (e) => {
+    e.preventDefault();
+    if (adminActiveRole !== 'Super Admin') {
+      showToast('Hanya Super Admin yang dapat mengelola akun admin.', 'error');
+      return;
+    }
+    if (!newAdminEmail.trim()) return;
+    setAdmins((prev) => [
+      ...prev,
+      {
+        id: `adm-${Date.now()}`,
+        email: newAdminEmail.trim(),
+        name: newAdminEmail.split('@')[0],
+        role: newAdminRole,
+        active: true
+      }
+    ]);
+    setNewAdminEmail('');
+    showToast(`Hak akses ${newAdminRole} berhasil ditambahkan.`);
+  };
+
+  const renderAvatar = (profile, sizeClass = 'w-14 h-14 text-lg') => {
+    if (profile.avatar_url) {
+      return (
+        <img
+          src={profile.avatar_url}
+          alt={profile.full_name}
+          className={`${sizeClass} rounded-full object-cover border-2 border-[#D4AF37] shrink-0`}
+        />
+      );
+    }
+    return (
+      <div
+        className={`${sizeClass} ${profile.avatar_color || 'bg-[#13335E] text-[#F3D46B]'} rounded-full flex items-center justify-center font-bold border-2 border-[#D4AF37] shrink-0`}
+      >
+        {profile.avatar_initials || 'AL'}
+      </div>
+    );
+  };
+
+  const navItems = [
+    { id: 'home', label: 'Beranda' },
+    { id: 'cohorts', label: 'Angkatan' },
+    { id: 'register', label: 'Daftar Alumni' },
+    { id: 'gallery', label: 'Galeri' },
+    { id: 'stories', label: 'Cerita' },
+    { id: 'events', label: 'Reuni' },
+    { id: 'profile', label: 'Profil' },
+    { id: 'admin', label: 'Panel Admin' },
+    { id: 'guide', label: 'Setup & SQL' }
+  ];
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-800 font-sans selection:bg-[#D4AF37]/30">
+      {/* Banner Mode Interaktif / Demo */}
+      <div className="bg-[#081526] text-amber-200 text-xs py-1.5 px-4 border-b border-[#D4AF37]/30">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Sparkles className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
+            <span>
+              <strong>ALUMNI SMPN 1 CISAGA</strong> — Mode Interaktif (Data contoh berlabel <strong>DEMO</strong>; siap hubungkan ke Supabase PostgreSQL & Storage).
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="text-slate-300 hidden sm:inline">Akun Sesi: {currentUser.name}</span>
+            <button
+              type="button"
+              onClick={() => {
+                if (currentUser.isAuthenticated) {
+                  setCurrentUser({
+                    id: 'guest-viewer',
+                    email: '',
+                    name: 'Pengunjung Publik (Tanpa Login)',
+                    isAuthenticated: false,
+                    authMethod: 'Publik'
+                  });
+                  showToast('Mode pengunjung publik aktif (melihat tanpa login).');
+                } else {
+                  setCurrentUser({
+                    id: 'demo-user-1',
+                    email: 'rizky.demo@example.com',
+                    name: 'Rizky Pratama Putra (DEMO)',
+                    isAuthenticated: true,
+                    authMethod: 'Magic Link / Email OTP (Simulasi)'
+                  });
+                  showToast('Login alumni aktif kembali.');
+                }
+              }}
+              className="px-2.5 py-0.5 rounded bg-[#163663] hover:bg-[#1E4782] text-amber-200 border border-[#D4AF37]/40 transition"
+            >
+              {currentUser.isAuthenticated ? 'Mode Publik' : 'Masuk Alumni'}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* HEADER UTAMA */}
+      <header className="sticky top-0 z-40 bg-[#0B1F3A] text-white shadow-lg border-b-2 border-[#D4AF37]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16 lg:h-20">
+            <button
+              type="button"
+              onClick={() => {
+                setActivePage('home');
+                setMobileMenuOpen(false);
+              }}
+              className="flex items-center gap-3 text-left group focus:outline-none"
+            >
+              <SchoolLogo size={46} />
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="font-extrabold tracking-wide text-sm sm:text-base lg:text-lg text-white group-hover:text-[#F3D46B] transition">
+                    ALUMNI SMPN 1 CISAGA
+                  </span>
+                </div>
+                <p className="text-[11px] text-amber-200/90 hidden sm:block">
+                  Satu Almamater, Beribu Kenangan, Tetap Bersaudara.
+                </p>
+              </div>
+            </button>
+
+            <nav className="hidden lg:flex items-center gap-1">
+              {navItems.map((item) => {
+                const isActive = activePage === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setActivePage(item.id)}
+                    className={`px-3 py-2 rounded-lg text-xs xl:text-sm font-medium transition ${
+                      isActive
+                        ? 'bg-[#D4AF37] text-[#0B1F3A] font-bold shadow-xs'
+                        : 'text-slate-200 hover:bg-white/10 hover:text-[#F3D46B]'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+            </nav>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className="lg:hidden p-2.5 rounded-lg bg-white/10 text-amber-200 hover:bg-white/20"
+              aria-label="Buka Menu Navigasi"
+            >
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
+        </div>
+
+        {mobileMenuOpen && (
+          <div className="lg:hidden bg-[#09192F] border-t border-[#D4AF37]/30 px-4 py-3 space-y-1">
+            {navItems.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  setActivePage(item.id);
+                  setMobileMenuOpen(false);
+                }}
+                className={`w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium flex items-center justify-between ${
+                  activePage === item.id
+                    ? 'bg-[#D4AF37] text-[#0B1F3A] font-bold'
+                    : 'text-slate-200 hover:bg-white/10'
+                }`}
+              >
+                <span>{item.label}</span>
+                <ChevronRight className="w-4 h-4 opacity-70" />
+              </button>
+            ))}
+          </div>
+        )}
+      </header>
+
+      {/* NOTIFIKASI TOAST */}
+      {toast && (
+        <div className="fixed bottom-5 right-5 z-50 max-w-md">
+          <div
+            className={`flex items-start gap-3 px-4 py-3.5 rounded-xl shadow-2xl border ${
+              toast.type === 'error'
+                ? 'bg-red-950 text-red-100 border-red-400/50'
+                : 'bg-[#0B1F3A] text-white border-[#D4AF37]'
+            }`}
+          >
+            {toast.type === 'error' ? (
+              <AlertTriangle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
+            ) : (
+              <CheckCircle2 className="w-5 h-5 text-[#F3D46B] shrink-0 mt-0.5" />
+            )}
+            <p className="text-sm leading-snug">{toast.message}</p>
+          </div>
+        </div>
+      )}
+
+      {/* MODAL PELAPORAN KONTEN */}
+      {reportModal && (
+        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-2 text-[#0B1F3A] font-bold">
+                <Flag className="w-5 h-5 text-amber-600" />
+                <span>Laporkan Konten ({reportModal.type})</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setReportModal(null)}
+                className="p-1 rounded-lg hover:bg-slate-100"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <p className="text-xs text-slate-600 mb-3">
+              Konten: <strong>{reportModal.title}</strong>
+            </p>
+            <form onSubmit={handleSubmitReport} className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-1">
+                  Alasan Pelaporan
+                </label>
+                <textarea
+                  rows={3}
+                  required
+                  value={reportReason}
+                  onChange={(e) => setReportReason(e.target.value)}
+                  placeholder="Jelaskan alasan pelaporan (misal: konten tidak sesuai, privasi, dll.)"
+                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:ring-2 focus:ring-[#0B1F3A] focus:outline-none"
+                />
+              </div>
+              <div className="flex justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => setReportModal(null)}
+                  className="px-4 py-2 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                >
+                  Batal
+                </button>
+                <button
+                  type="submit"
+                  className="px-4 py-2 rounded-xl bg-[#0B1F3A] text-amber-300 text-sm font-semibold hover:bg-[#13335E]"
+                >
+                  Kirim Laporan
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* KONTEN HALAMAN */}
+      <main className="flex-1">
+        {activePage === 'home' && (
+          <div className="space-y-14 pb-16">
+            <section className="bg-gradient-to-b from-[#0B1F3A] via-[#0F294D] to-[#163A6B] text-white pt-8 pb-14 px-4 sm:px-6 lg:px-8 border-b-4 border-[#D4AF37]">
+              <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div className="lg:col-span-6 space-y-5">
+                  <div className="inline-flex items-center gap-2.5 bg-white/10 border border-[#D4AF37]/50 px-3.5 py-1.5 rounded-full text-xs text-amber-200">
+                    <SchoolLogo size={24} />
+                    <span>Portal Resmi Lintas Angkatan • Kec. Cisaga, Kab. Ciamis</span>
+                  </div>
+
+                  <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+                    ALUMNI <span className="text-[#F3D46B]">SMPN 1 CISAGA</span>
+                  </h1>
+
+                  <p className="text-lg sm:text-xl font-semibold text-amber-200 italic border-l-4 border-[#D4AF37] pl-4">
+                    &ldquo;Satu Almamater, Beribu Kenangan, Tetap Bersaudara.&rdquo;
+                  </p>
+
+                  <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
+                    Wadah silaturahmi digital alumni seluruh angkatan SMP Negeri 1 Cisaga untuk mempererat persaudaraan, merawat arsip kenangan masa sekolah, serta membangun jejaring alumni yang terus bertumbuh.
+                  </p>
+
+                  <div className="flex flex-wrap gap-3 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => setActivePage('register')}
+                      className="px-6 py-3.5 rounded-xl bg-[#D4AF37] hover:bg-[#E5C148] text-[#0B1F3A] font-extrabold text-sm sm:text-base shadow-lg shadow-amber-500/20 transition flex items-center gap-2"
+                    >
+                      <UserCheck className="w-5 h-5" />
+                      <span>DAFTAR SEBAGAI ALUMNI</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActivePage('cohorts')}
+                      className="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/30 font-semibold text-sm sm:text-base transition flex items-center gap-2"
+                    >
+                      <GraduationCap className="w-5 h-5 text-[#F3D46B]" />
+                      <span>JELAJAHI ANGKATAN</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-6">
+                  <SchoolBuildingBanner className="h-64 sm:h-80 lg:h-96 shadow-2xl" />
+                </div>
+              </div>
+            </section>
+
+            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-20 relative z-10">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+                <div className="bg-white rounded-2xl p-6 shadow-lg border border-slate-200/80 flex items-center gap-4">
+                  <div className="w-14 h-14 rounded-2xl bg-[#0B1F3A] text-[#F3D46B] flex items-center justify-center shrink-0">
+                    <GraduationCap className="w-7 h-7" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                      Jumlah Angkatan Terdaftar
+                    </p>
+                    <p className="text-3xl font-extrabold text-[#0B1F3A]">{cohorts.length} Angkatan</p>
+                    <p className="text-xs text-emerald-700 font-medium">Dinamis • Dapat ditambah kapan saja</p>
+                  </div>
+                </div>
+
+                <div className="bg-white rounded-2xl p-6 shadow-lg border border-slate-200/80 flex items-center gap-4">
+                  <div className="w-14 h-14 rounded-2xl bg-[#13335E] text-[#F3D46B] flex items-center justify-center shrink-0">
+                    <Users className="w-7 h-7" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                      Jumlah Alumni Terdaftar
+                    </p>
+                    <p className="text-3xl font-extrabold text-[#0B1F3A]">{profiles.length} Alumni</p>
+                    <p className="text-xs text-slate-500">Langsung tampil otomatis per angkatan</p>
+                  </div>
+                </div>
+
+                <div className="bg-white rounded-2xl p-6 shadow-lg border border-slate-200/80 flex items-center gap-4">
+                  <div className="w-14 h-14 rounded-2xl bg-amber-100 text-[#0B1F3A] border border-[#D4AF37] flex items-center justify-center shrink-0">
+                    <Calendar className="w-7 h-7" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                      Agenda Reuni & Kenangan
+                    </p>
+                    <p className="text-3xl font-extrabold text-[#0B1F3A]">
+                      {events.length} Agenda / {gallery.length} Foto
+                    </p>
+                    <p className="text-xs text-slate-500">Terarsip lintas generasi</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-md border border-[#D4AF37]/40 relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-40 h-40 bg-[#D4AF37]/10 rounded-bl-full pointer-events-none" />
+                <div className="flex items-center gap-3 mb-5">
+                  <SchoolLogo size={42} />
+                  <div>
+                    <span className="text-xs font-bold uppercase tracking-widest text-[#B88D1B]">
+                      Sambutan Resmi
+                    </span>
+                    <h2 className="text-xl sm:text-2xl font-extrabold text-[#0B1F3A]">
+                      Sambutan Keluarga Besar Alumni SMP Negeri 1 Cisaga
+                    </h2>
+                  </div>
+                </div>
+
+                <div className="space-y-4 text-slate-700 text-sm sm:text-base leading-relaxed">
+                  <p>
+                    Selamat datang di wadah silaturahmi digital keluarga besar alumni SMP Negeri 1 Cisaga.
+                  </p>
+                  <p>
+                    Berbeda angkatan, berbeda cerita, tetapi kita pernah berada di tempat yang sama, menimba ilmu, menjalin persahabatan, dan mengukir kenangan.
+                  </p>
+                  <p>
+                    Melalui platform ini, mari kita satukan kembali tali persaudaraan, mengenang masa-masa sekolah, mempererat komunikasi, serta membangun kebersamaan antargenerasi alumni.
+                  </p>
+                  <p>
+                    Karena sejauh apa pun langkah kita dan selama apa pun waktu berlalu, SMP Negeri 1 Cisaga akan selalu menjadi bagian dari cerita hidup kita.
+                  </p>
+                  <p className="font-bold text-[#0B1F3A]">
+                    Satu Almamater, Beribu Kenangan, Tetap Bersaudara.
+                  </p>
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                  <p className="font-extrabold text-[#0B1F3A] text-sm sm:text-base">
+                    Keluarga Besar Alumni SMP Negeri 1 Cisaga
+                  </p>
+                  <span className="text-xs px-3 py-1 rounded-full bg-[#0B1F3A]/5 text-[#0B1F3A] font-medium">
+                    SMP Negeri 1 Cisaga • Ciamis
+                  </span>
+                </div>
+              </div>
+            </section>
+
+            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="bg-[#0B1F3A] text-white rounded-2xl p-6 shadow-md border border-[#D4AF37]/40">
+                <div className="flex items-center gap-2 text-[#F3D46B] font-bold text-sm uppercase tracking-wider mb-4">
+                  <Megaphone className="w-4 h-4" />
+                  <span>Pengumuman Terbaru</span>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {announcements.map((ann) => (
+                    <div
+                      key={ann.id}
+                      className="bg-white/5 border border-white/10 rounded-xl p-4 space-y-1.5"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="font-bold text-amber-200 text-sm sm:text-base">{ann.title}</h3>
+                        <span className="text-[11px] text-slate-300 shrink-0">{ann.date}</span>
+                      </div>
+                      <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">{ann.content}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-[#D4AF37]/40 flex flex-col sm:flex-row items-center gap-6">
+                <DeveloperAvatar size={88} />
+                <div className="text-center sm:text-left space-y-1.5">
+                  <span className="text-xs font-bold uppercase tracking-widest text-[#B88D1B]">
+                    Pengembang Portal Alumni
+                  </span>
+                  <h2 className="text-xl sm:text-2xl font-extrabold text-[#0B1F3A]">
+                    Eti, S.Pd.SD
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Inisiator & pengembang portal silaturahmi digital <strong>ALUMNI SMPN 1 CISAGA</strong> untuk menghubungkan keluarga besar alumni lintas angkatan.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
+                <div>
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#B88D1B]">
+                    Direktori Terbaru
+                  </span>
+                  <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1F3A]">
+                    Alumni Terbaru yang Bergabung
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActivePage('cohorts')}
+                  className="text-sm font-semibold text-[#0B1F3A] hover:text-[#B88D1B] flex items-center gap-1"
+                >
+                  <span>Lihat Semua Angkatan</span>
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {latestAlumni.slice(0, 6).map((alum) => (
+                  <div
+                    key={alum.id}
+                    onClick={() => {
+                      setSelectedProfileId(alum.id);
+                      setActivePage('profile');
+                    }}
+                    className="cursor-pointer bg-white rounded-2xl p-5 border border-slate-200 hover:border-[#D4AF37] shadow-xs hover:shadow-md transition flex items-start gap-4"
+                  >
+                    {renderAvatar(alum, 'w-14 h-14 text-lg')}
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#0B1F3A] text-[#F3D46B]">
+                          Angkatan {alum.graduation_year}
+                        </span>
+                        {alum.last_class && alum.last_class !== '-' && (
+                          <span className="text-xs text-slate-500">Kelas {alum.last_class}</span>
+                        )}
+                      </div>
+                      <h3 className="font-bold text-[#0B1F3A] mt-1.5 truncate">{alum.full_name}</h3>
+                      <p className="text-xs text-slate-600 truncate">
+                        {alum.occupation || 'Alumni SMPN 1 Cisaga'}
+                        {alum.domicile ? ` • ${alum.domicile}` : ''}
+                      </p>
+                      {alum.story && (
+                        <p className="text-xs text-slate-500 italic mt-2 line-clamp-2">
+                          &ldquo;{alum.story}&rdquo;
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+              <div className="lg:col-span-7 space-y-4">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#B88D1B]">
+                      Arsip Visual
+                    </span>
+                    <h2 className="text-2xl font-extrabold text-[#0B1F3A]">Galeri Kenangan</h2>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setActivePage('gallery')}
+                    className="text-sm font-semibold text-[#0B1F3A] hover:text-[#B88D1B] flex items-center gap-1"
+                  >
+                    <span>Buka Galeri</span>
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {visibleGallery.slice(0, 4).map((item) => (
+                    <div
+                      key={item.id}
+                      className="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-xs flex flex-col"
+                    >
+                      {item.photo_url ? (
+                        <img
+                          src={item.photo_url}
+                          alt={item.title}
+                          className="h-36 w-full object-cover"
+                        />
+                      ) : (
+                        <div className="h-36 bg-gradient-to-br from-[#0B1F3A] to-[#1D467E] flex flex-col items-center justify-center p-4 text-center text-white">
+                          <ImageIcon className="w-7 h-7 text-[#F3D46B] mb-1.5" />
+                          <span className="text-xs font-semibold text-amber-200">{item.category}</span>
+                          <span className="text-[11px] text-slate-300 mt-0.5">
+                            {item.graduation_year ? `Angkatan ${item.graduation_year}` : 'Lintas Angkatan'}
+                          </span>
+                        </div>
+                      )}
+                      <div className="p-4 flex-1 flex flex-col justify-between">
+                        <div>
+                          <h3 className="font-bold text-sm text-[#0B1F3A]">{item.title}</h3>
+                          <p className="text-xs text-slate-600 mt-1 line-clamp-2">{item.caption}</p>
+                        </div>
+                        <p className="text-[11px] text-slate-400 mt-3">Oleh: {item.uploaded_by}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 space-y-4">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#B88D1B]">
+                      Agenda Silaturahmi
+                    </span>
+                    <h2 className="text-2xl font-extrabold text-[#0B1F3A]">Informasi Reuni Terbaru</h2>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setActivePage('events')}
+                    className="text-sm font-semibold text-[#0B1F3A] hover:text-[#B88D1B] flex items-center gap-1"
+                  >
+                    <span>Semua Agenda</span>
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+
+                <div className="space-y-4">
+                  {events.map((evt) => (
+                    <div
+                      key={evt.id}
+                      className="bg-white rounded-2xl p-5 border-l-4 border-[#D4AF37] border border-slate-200 shadow-xs space-y-2.5"
+                    >
+                      <div className="flex items-center justify-between text-xs font-bold text-[#0B1F3A]">
+                        <span className="inline-flex items-center gap-1.5 bg-amber-100 text-[#0B1F3A] px-2.5 py-1 rounded-full">
+                          <Calendar className="w-3.5 h-3.5 text-[#B88D1B]" />
+                          {evt.event_date} • {evt.event_time}
+                        </span>
+                      </div>
+                      <h3 className="font-bold text-base text-[#0B1F3A]">{evt.title}</h3>
+                      <p className="text-xs text-slate-600 flex items-start gap-1.5">
+                        <MapPin className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
+                        <span>{evt.location}</span>
+                      </p>
+                      <p className="text-xs text-slate-600 leading-relaxed">{evt.description}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+          </div>
+        )}
+
+        {activePage === 'cohorts' && (
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-6">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-wider text-[#B88D1B]">
+                  Direktori Lintas Generasi
+                </span>
+                <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B1F3A]">
+                  Daftar Angkatan SMPN 1 Cisaga
+                </h1>
+                <p className="text-sm text-slate-600 mt-1">
+                  Tahun kelulusan tidak dibatasi. Pilih angkatan atau tambahkan tahun baru agar halaman angkatan otomatis tersedia.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActivePage('register')}
+                className="px-4 py-2.5 rounded-xl bg-[#0B1F3A] text-[#F3D46B] font-bold text-sm hover:bg-[#13335E] transition inline-flex items-center gap-2 self-start md:self-auto"
+              >
+                <Plus className="w-4 h-4" />
+                <span>Daftar & Masuk Angkatan</span>
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div className="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-4">
+                <h2 className="font-bold text-[#0B1F3A] flex items-center gap-2">
+                  <Search className="w-4 h-4 text-[#D4AF37]" />
+                  <span>Cari Berdasarkan Tahun Kelulusan</span>
+                </h2>
+                <input
+                  type="text"
+                  value={cohortSearchQuery}
+                  onChange={(e) => setCohortSearchQuery(e.target.value)}
+                  placeholder="Ketik tahun kelulusan, misal: 2012 atau 2008..."
+                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-[#0B1F3A] focus:outline-none"
+                />
+                <div className="flex flex-wrap gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedCohortYear('ALL')}
+                    className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                      selectedCohortYear === 'ALL'
+                        ? 'bg-[#0B1F3A] text-[#F3D46B]'
+                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    }`}
+                  >
+                    Semua ({cohorts.length})
+                  </button>
+                  {sortedCohorts.map((c) => (
+                    <button
+                      key={c.id}
+                      type="button"
+                      onClick={() => setSelectedCohortYear(String(c.graduation_year))}
+                      className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                        String(selectedCohortYear) === String(c.graduation_year)
+                          ? 'bg-[#0B1F3A] text-[#F3D46B]'
+                          : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                      }`}
+                    >
+                      {c.graduation_year} ({cohortCounts[c.graduation_year] || 0})
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <form
+                onSubmit={handleAddCohortManual}
+                className="lg:col-span-7 bg-white rounded-2xl p-5 border border-[#D4AF37]/50 shadow-xs space-y-3"
+              >
+                <h2 className="font-bold text-[#0B1F3A] flex items-center gap-2">
+                  <Plus className="w-4 h-4 text-[#D4AF37]" />
+                  <span>Tahun Belum Tersedia? Tambahkan Angkatan Baru</span>
+                </h2>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <input
+                    type="number"
+                    min="1965"
+                    max="2050"
+                    value={newCohortYearInput}
+                    onChange={(e) => setNewCohortYearInput(e.target.value)}
+                    placeholder="Tahun (misal: 2015)"
+                    className="rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:ring-2 focus:ring-[#0B1F3A] focus:outline-none"
+                  />
+                  <input
+                    type="text"
+                    value={newCohortDescInput}
+                    onChange={(e) => setNewCohortDescInput(e.target.value)}
+                    placeholder="Catatan singkat angkatan (opsional)"
+                    className="sm:col-span-2 rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:ring-2 focus:ring-[#0B1F3A] focus:outline-none"
+                  />
+                </div>
+                <div className="flex justify-end">
+                  <button
+                    type="submit"
+                    className="px-4 py-2 rounded-xl bg-[#D4AF37] hover:bg-[#E5C148] text-[#0B1F3A] font-bold text-sm transition"
+                  >
+                    Buat Halaman Angkatan
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div className="space-y-6">
+              {filteredCohorts.map((cohort) => {
+                const members = profiles.filter(
+                  (p) => Number(p.graduation_year) === Number(cohort.graduation_year)
+                );
+                return (
+                  <section
+                    key={cohort.id}
+                    className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden"
+                  >
+                    <div className="bg-gradient-to-r from-[#0B1F3A] to-[#163A6B] text-white p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                      <div>
+                        <div className="flex items-center gap-2.5">
+                          <span className="px-3 py-1 rounded-full bg-[#D4AF37] text-[#0B1F3A] font-extrabold text-xs">
+                            TAHUN KELULUSAN {cohort.graduation_year}
+                          </span>
+                          <span className="text-xs bg-white/10 px-3 py-1 rounded-full text-amber-200 font-semibold">
+                            {members.length} Alumni Terdaftar
+                          </span>
+                        </div>
+                        <h3 className="text-xl sm:text-2xl font-extrabold mt-2">{cohort.title}</h3>
+                        <p className="text-xs sm:text-sm text-slate-200 mt-1">{cohort.description}</p>
+                      </div>
+
+                      <div className="bg-white/10 border border-[#D4AF37]/40 rounded-xl px-4 py-3 text-xs max-w-xs">
+                        <div className="flex items-center gap-1.5 text-[#F3D46B] font-semibold mb-1">
+                          <ImageIcon className="w-4 h-4" />
+                          <span>Foto Bersama Angkatan</span>
+                        </div>
+                        <p className="text-slate-200">{cohort.group_photo_caption}</p>
+                      </div>
+                    </div>
+
+                    <div className="p-5 sm:p-6">
+                      {members.length === 0 ? (
+                        <div className="text-center py-6 bg-slate-50 rounded-xl border border-dashed border-slate-300">
+                          <p className="text-sm text-slate-600">
+                            Belum ada alumni terdaftar pada Angkatan {cohort.graduation_year}.
+                          </p>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setRegForm((prev) => ({
+                                ...prev,
+                                graduation_year_mode: 'existing',
+                                graduation_year: String(cohort.graduation_year)
+                              }));
+                              setActivePage('register');
+                            }}
+                            className="mt-2 text-xs font-bold text-[#0B1F3A] underline"
+                          >
+                            Jadilah yang pertama mendaftar di Angkatan {cohort.graduation_year}
+                          </button>
+                        </div>
+                      ) : (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                          {members.map((m) => (
+                            <div
+                              key={m.id}
+                              onClick={() => {
+                                setSelectedProfileId(m.id);
+                                setActivePage('profile');
+                              }}
+                              className="cursor-pointer p-4 rounded-xl border border-slate-200 hover:border-[#D4AF37] bg-slate-50/60 hover:bg-white transition flex items-center gap-3.5"
+                            >
+                              {renderAvatar(m, 'w-12 h-12 text-base')}
+                              <div className="min-w-0">
+                                <p className="font-bold text-sm text-[#0B1F3A] truncate">{m.full_name}</p>
+                                <p className="text-xs text-slate-500">
+                                  {m.last_class && m.last_class !== '-' ? `Kelas ${m.last_class} • ` : ''}
+                                  {m.occupation || 'Alumni'}
+                                </p>
+                                {m.domicile && (
+                                  <p className="text-[11px] text-slate-400 truncate">{m.domicile}</p>
+                                )}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </section>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {activePage === 'register' && (
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div className="bg-white rounded-3xl border border-slate-200 shadow-lg overflow-hidden">
+              <div className="bg-[#0B1F3A] text-white p-6 sm:p-8 border-b-4 border-[#D4AF37]">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#F3D46B]">
+                  Pendaftaran Mandiri Alumni
+                </span>
+                <h1 className="text-2xl sm:text-3xl font-extrabold mt-1">
+                  Formulir Pendaftaran Alumni SMPN 1 Cisaga
+                </h1>
+                <p className="text-xs sm:text-sm text-slate-200 mt-2">
+                  Setelah menekan tombol <strong>SIMPAN</strong>, profil langsung tersimpan dan tampil otomatis di halaman angkatan tanpa menunggu persetujuan admin.
+                </p>
+              </div>
+
+              <form onSubmit={handleRegisterAlumni} className="p-6 sm:p-8 space-y-6">
+                {regError && (
+                  <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm flex items-start gap-2.5">
+                    <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" />
+                    <span>{regError}</span>
+                  </div>
+                )}
+
+                {regSuccess && (
+                  <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-800 text-sm space-y-2">
+                    <div className="flex items-start gap-2.5 font-semibold">
+                      <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5 text-emerald-600" />
+                      <span>{regSuccess}</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setActivePage('cohorts')}
+                      className="text-xs font-bold underline text-emerald-900"
+                    >
+                      Lihat di Halaman Angkatan Sekarang →
+                    </button>
+                  </div>
+                )}
+
+                <div className="space-y-4">
+                  <h2 className="text-base font-bold text-[#0B1F3A] border-b pb-2">
+                    Data Wajib Alumni
+                  </h2>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-sm font-semibold text-slate-700 mb-1">
+                        Nama Lengkap <span className="text-red-600">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={regForm.full_name}
+                        onChange={(e) => setRegForm({ ...regForm, full_name: e.target.value })}
+                        placeholder="Contoh: Ahmad Fauzi"
+                        className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-[#0B1F3A] focus:outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-slate-700 mb-1">
+                        Tahun Kelulusan <span className="text-red-600">*</span>
+                      </label>
+                      <div className="flex gap-2 mb-2">
+                        <button
+                          type="button"
+                          onClick={() => setRegForm({ ...regForm, graduation_year_mode: 'existing' })}
+                          className={`flex-1 py-1.5 rounded-lg text-xs font-bold border ${
+                            regForm.graduation_year_mode === 'existing'
+                              ? 'bg-[#0B1F3A] text-[#F3D46B] border-[#0B1F3A]'
+                              : 'bg-slate-50 text-slate-600 border-slate-200'
+                          }`}
+                        >
+                          Pilih Tahun Tersedia
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setRegForm({ ...regForm, graduation_year_mode: 'new' })}
+                          className={`flex-1 py-1.5 rounded-lg text-xs font-bold border ${
+                            regForm.graduation_year_mode === 'new'
+                              ? 'bg-[#0B1F3A] text-[#F3D46B] border-[#0B1F3A]'
+                              : 'bg-slate-50 text-slate-600 border-slate-200'
+                          }`}
+                        >
+                          + Tambah Tahun Baru
+                        </button>
+                      </div>
+
+                      {regForm.graduation_year_mode === 'existing' ? (
+                        <select
+                          value={regForm.graduation_year}
+                          onChange={(e) => setRegForm({ ...regForm, graduation_year: e.target.value })}
+                          className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-[#0B1F3A] focus:outline-none"
+                        >
+                          {sortedCohorts.map((c) => (
+                            <option key={c.id} value={c.graduation_year}>
+                              Angkatan {c.graduation_year}
+                            </option>
+                          ))}
+                        </select>
+                      ) : (
+                        <input
+                          type="number"
+                          min="1965"
+                          max="2050"
+                          required
+                          value={regForm.custom_graduation_year}
+                          onChange={(e) =>
+                            setRegForm({ ...regForm, custom_graduation_year: e.target.value })
+                          }
+                          placeholder="Masukkan tahun kelulusan baru (misal: 2019)"
+                          className="w-full rounded-xl border border-[#D4AF37] px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-[#0B1F3A] focus:outline-none"
+                        />
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200 space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <label className="block text-sm font-semibold text-slate-800">
+                          Foto Profil <span className="text-red-600">*</span>
+                        </label>
+                        <p className="text-xs text-slate-500">
+                          Unggah dari galeri HP (JPG, PNG, WEBP • Maks. 3 MB).
+                        </p>
+                      </div>
+                      <input
+                        ref={fileInputRef}
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        onChange={handlePhotoSelect}
+                        className="hidden"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => fileInputRef.current?.click()}
+                        className="px-4 py-2 rounded-xl bg-[#13335E] hover:bg-[#0B1F3A] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition"
+                      >
+                        <Upload className="w-4 h-4 text-[#F3D46B]" />
+                        <span>Pilih Foto dari Galeri</span>
+                      </button>
+                    </div>
+
+                    {regForm.photo_preview && (
+                      <div className="flex flex-col sm:flex-row items-center gap-5 pt-2 border-t border-slate-200">
+                        <img
+                          src={regForm.photo_preview}
+                          alt="Pratinjau Foto Profil"
+                          className={`w-28 h-28 object-cover border-4 border-[#D4AF37] shadow-md ${
+                            regForm.photo_cropped ? 'rounded-full scale-105' : 'rounded-2xl'
+                          }`}
+                        />
+                        <div className="space-y-2 text-center sm:text-left">
+                          <p className="text-xs font-semibold text-slate-700">
+                            Pratinjau Foto: {regForm.photo_file_name}
+                          </p>
+                          <div className="flex flex-wrap justify-center sm:justify-start gap-2">
+                            <button
+                              type="button"
+                              onClick={handleApplySquareCrop}
+                              className="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-[#0B1F3A] text-xs font-bold inline-flex items-center gap-1.5"
+                            >
+                              <Crop className="w-3.5 h-3.5" />
+                              <span>{regForm.photo_cropped ? 'Crop Persegi Aktif' : 'Crop / Sesuaikan Foto'}</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setRegForm({
+                                  ...regForm,
+                                  photo_preview: null,
+                                  photo_file_name: '',
+                                  photo_cropped: false
+                                })
+                              }
+                              className="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold"
+                            >
+                              Ganti / Hapus
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <h2 className="text-base font-bold text-[#0B1F3A] border-b pb-2">
+                    Data Opsional & Kenangan
+                  </h2>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1">
+                        Kelas Terakhir (Opsional)
+                      </label>
+                      <input
+                        type="text"
+                        value={regForm.last_class}
+                        onChange={(e) => setRegForm({ ...regForm, last_class: e.target.value })}
+                        placeholder="Contoh: IX-A, IX-B, IX-C"
+                        className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1">
+                        Domisili Saat Ini (Opsional)
+                      </label>
+                      <input
+                        type="text"
+                        value={regForm.domicile}
+                        onChange={(e) => setRegForm({ ...regForm, domicile: e.target.value })}
+                        placeholder="Contoh: Cisaga / Ciamis / Bandung"
+                        className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1">
+                        Pekerjaan / Profesi (Opsional)
+                      </label>
+                      <input
+                        type="text"
+                        value={regForm.occupation}
+                        onChange={(e) => setRegForm({ ...regForm, occupation: e.target.value })}
+                        placeholder="Contoh: Guru, Wirausaha, Mahasiswa"
+                        className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1">
+                        Akun Facebook atau Instagram (Opsional)
+                      </label>
+                      <input
+                        type="text"
+                        value={regForm.social_media}
+                        onChange={(e) => setRegForm({ ...regForm, social_media: e.target.value })}
+                        placeholder="Contoh: @nama_ig atau Nama di Facebook"
+                        className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1">
+                        Nomor WhatsApp (Privat Secara Default)
+                      </label>
+                      <input
+                        type="text"
+                        value={regForm.whatsapp}
+                        onChange={(e) => setRegForm({ ...regForm, whatsapp: e.target.value })}
+                        placeholder="08xxxxxxxxxx"
+                        className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
+                      />
+                      <label className="inline-flex items-center gap-2 mt-1.5 text-xs text-slate-600">
+                        <input
+                          type="checkbox"
+                          checked={regForm.share_whatsapp}
+                          onChange={(e) =>
+                            setRegForm({ ...regForm, share_whatsapp: e.target.checked })
+                          }
+                          className="rounded border-slate-300"
+                        />
+                        <span>Izinkan tampil di profil alumni</span>
+                      </label>
+                    </div>
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1">
+                        Email (Privat Secara Default)
+                      </label>
+                      <input
+                        type="email"
+                        value={regForm.email}
+                        onChange={(e) => setRegForm({ ...regForm, email: e.target.value })}
+                        placeholder="nama@email.com"
+                        className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
+                      />
+                      <label className="inline-flex items-center gap-2 mt-1.5 text-xs text-slate-600">
+                        <input
+                          type="checkbox"
+                          checked={regForm.share_email}
+                          onChange={(e) => setRegForm({ ...regForm, share_email: e.target.checked })}
+                          className="rounded border-slate-300"
+                        />
+                        <span>Izinkan tampil di profil alumni</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                      Cerita Kenangan Selama Bersekolah (Opsional)
+                    </label>
+                    <textarea
+                      rows={3}
+                      value={regForm.story}
+                      onChange={(e) => setRegForm({ ...regForm, story: e.target.value })}
+                      placeholder="Tuliskan kenangan berkesan selama menuntut ilmu di SMP Negeri 1 Cisaga..."
+                      className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
+                    />
+                  </div>
+                </div>
+
+                <div className="bg-amber-50/80 border border-[#D4AF37]/50 rounded-2xl p-4">
+                  <label className="flex items-start gap-3 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      required
+                      checked={regForm.consent_given}
+                      onChange={(e) => setRegForm({ ...regForm, consent_given: e.target.checked })}
+                      className="mt-1 w-4 h-4 rounded border-slate-400 text-[#0B1F3A]"
+                    />
+                    <span className="text-xs sm:text-sm text-slate-800 leading-relaxed">
+                      <strong>Persetujuan Penggunaan Data dan Foto <span className="text-red-600">*</span>:</strong> Saya menyatakan data yang diisi benar dan memberikan persetujuan kepada portal ALUMNI SMPN 1 CISAGA untuk menampilkan profil serta foto saya sesuai pengaturan privasi.
+                    </span>
+                  </label>
+                </div>
+
+                <div className="flex justify-end">
+                  <button
+                    type="submit"
+                    className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#0B1F3A] hover:bg-[#13335E] text-[#F3D46B] font-extrabold text-sm sm:text-base shadow-lg transition"
+                  >
+                    SIMPAN PENDAFTARAN ALUMNI
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        )}
+
+        {activePage === 'profile' && activeProfile && (
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-wider text-[#B88D1B]">
+                  Profil Individu Alumni
+                </span>
+                <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B1F3A]">
+                  Profil Alumni SMPN 1 Cisaga
+                </h1>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <label className="text-xs font-semibold text-slate-600">Pilih Profil:</label>
+                <select
+                  value={activeProfile.id}
+                  onChange={(e) => {
+                    setSelectedProfileId(e.target.value);
+                    setIsEditingProfile(false);
+                  }}
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium"
+                >
+                  {profiles.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.full_name} (Angkatan {p.graduation_year})
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-3xl border border-slate-200 shadow-md overflow-hidden">
+              <div className="bg-gradient-to-r from-[#0B1F3A] to-[#163A6B] h-28 sm:h-36 relative" />
+              <div className="px-6 sm:px-8 pb-8">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 -mt-14 mb-6">
+                  <div className="flex flex-col sm:flex-row sm:items-end gap-4">
+                    {renderAvatar(activeProfile, 'w-28 h-28 text-3xl shadow-xl')}
+                    <div className="pt-1 sm:pb-1">
+                      <span className="inline-block px-3 py-0.5 rounded-full bg-[#D4AF37] text-[#0B1F3A] text-xs font-extrabold">
+                        Angkatan {activeProfile.graduation_year}
+                      </span>
+                      <h2 className="text-2xl font-extrabold text-[#0B1F3A] mt-1">
+                        {activeProfile.full_name}
+                      </h2>
+                      <p className="text-sm text-slate-600">
+                        {activeProfile.occupation || 'Alumni SMPN 1 Cisaga'}
+                        {activeProfile.domicile ? ` • ${activeProfile.domicile}` : ''}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => handleShareProfile(activeProfile)}
+                      className="px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-xs sm:text-sm font-semibold text-slate-700 inline-flex items-center gap-1.5"
+                    >
+                      <Share2 className="w-4 h-4 text-[#0B1F3A]" />
+                      <span>Bagikan Profil</span>
+                    </button>
+
+                    {canEditProfile(activeProfile) && (
+                      <button
+                        type="button"
+                        onClick={() => startEditingProfile(activeProfile)}
+                        className="px-3.5 py-2 rounded-xl bg-[#0B1F3A] hover:bg-[#13335E] text-[#F3D46B] text-xs sm:text-sm font-bold inline-flex items-center gap-1.5"
+                      >
+                        <Edit3 className="w-4 h-4" />
+                        <span>Edit Profil Saya</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                {!isEditingProfile ? (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-slate-100">
+                    <div className="space-y-3 text-sm">
+                      <h3 className="font-bold text-[#0B1F3A]">Informasi Alumni</h3>
+                      <p>
+                        <span className="text-slate-500">Tahun Kelulusan:</span>{' '}
+                        <strong className="text-[#0B1F3A]">{activeProfile.graduation_year}</strong>
+                      </p>
+                      {activeProfile.last_class && activeProfile.last_class !== '-' && (
+                        <p>
+                          <span className="text-slate-500">Kelas Terakhir:</span>{' '}
+                          <strong>{activeProfile.last_class}</strong>
+                        </p>
+                      )}
+                      {activeProfile.domicile && (
+                        <p>
+                          <span className="text-slate-500">Domisili:</span>{' '}
+                          <strong>{activeProfile.domicile}</strong>
+                        </p>
+                      )}
+                      {activeProfile.occupation && (
+                        <p>
+                          <span className="text-slate-500">Pekerjaan:</span>{' '}
+                          <strong>{activeProfile.occupation}</strong>
+                        </p>
+                      )}
+                      {activeProfile.social_media && (
+                        <p>
+                          <span className="text-slate-500">Media Sosial (FB/IG):</span>{' '}
+                          <strong>{activeProfile.social_media}</strong>
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-3 text-sm">
+                      <h3 className="font-bold text-[#0B1F3A] flex items-center gap-2">
+                        <Lock className="w-4 h-4 text-[#D4AF37]" />
+                        <span>Kontak Pribadi (Sesuai Izin Pemilik)</span>
+                      </h3>
+
+                      <div className="flex items-center justify-between py-1.5 border-b border-slate-200/70">
+                        <span className="inline-flex items-center gap-2 text-slate-600">
+                          <Phone className="w-4 h-4" /> WhatsApp
+                        </span>
+                        {activeProfile.share_whatsapp && activeProfile.whatsapp ? (
+                          <span className="font-semibold text-emerald-700 inline-flex items-center gap-1">
+                            <Unlock className="w-3.5 h-3.5" /> {activeProfile.whatsapp}
+                          </span>
+                        ) : (
+                          <span className="text-xs italic text-slate-400">Privat (Tidak dibagikan)</span>
+                        )}
+                      </div>
+
+                      <div className="flex items-center justify-between py-1.5">
+                        <span className="inline-flex items-center gap-2 text-slate-600">
+                          <Mail className="w-4 h-4" /> Email
+                        </span>
+                        {activeProfile.share_email && activeProfile.email ? (
+                          <span className="font-semibold text-emerald-700 inline-flex items-center gap-1">
+                            <Unlock className="w-3.5 h-3.5" /> {activeProfile.email}
+                          </span>
+                        ) : (
+                          <span className="text-xs italic text-slate-400">Privat (Tidak dibagikan)</span>
+                        )}
+                      </div>
+                    </div>
+
+                    {activeProfile.story && (
+                      <div className="md:col-span-2 bg-amber-50/60 border border-[#D4AF37]/40 rounded-2xl p-5">
+                        <h3 className="font-bold text-[#0B1F3A] text-sm mb-1.5">
+                          Cerita Kenangan Selama Bersekolah
+                        </h3>
+                        <p className="text-sm text-slate-700 italic leading-relaxed">
+                          &ldquo;{activeProfile.story}&rdquo;
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <form onSubmit={saveEditedProfile} className="space-y-4 pt-4 border-t border-slate-200">
+                    <h3 className="font-bold text-lg text-[#0B1F3A]">
+                      Perbarui Profil & Pengaturan Privasi
+                    </h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-700 mb-1">
+                          Nama Lengkap
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          value={editProfileForm.full_name}
+                          onChange={(e) =>
+                            setEditProfileForm({ ...editProfileForm, full_name: e.target.value })
+                          }
+                          className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-700 mb-1">
+                          Kelas Terakhir
+                        </label>
+                        <input
+                          type="text"
+                          value={editProfileForm.last_class}
+                          onChange={(e) =>
+                            setEditProfileForm({ ...editProfileForm, last_class: e.target.value })
+                          }
+                          className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-700 mb-1">
+                          Domisili
+                        </label>
+                        <input
+                          type="text"
+                          value={editProfileForm.domicile}
+                          onChange={(e) =>
+                            setEditProfileForm({ ...editProfileForm, domicile: e.target.value })
+                          }
+                          className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-700 mb-1">
+                          Pekerjaan
+                        </label>
+                        <input
+                          type="text"
+                          value={editProfileForm.occupation}
+                          onChange={(e) =>
+                            setEditProfileForm({ ...editProfileForm, occupation: e.target.value })
+                          }
+                          className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1">
+                        Cerita Kenangan
+                      </label>
+                      <textarea
+                        rows={3}
+                        value={editProfileForm.story}
+                        onChange={(e) =>
+                          setEditProfileForm({ ...editProfileForm, story: e.target.value })
+                        }
+                        className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
+                      />
+                    </div>
+
+                    <div className="flex flex-wrap gap-6 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs sm:text-sm">
+                      <label className="inline-flex items-center gap-2 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={editProfileForm.share_whatsapp}
+                          onChange={(e) =>
+                            setEditProfileForm({
+                              ...editProfileForm,
+                              share_whatsapp: e.target.checked
+                            })
+                          }
+                        />
+                        <span>Tampilkan Nomor WhatsApp ({editProfileForm.whatsapp || '-'})</span>
+                      </label>
+                      <label className="inline-flex items-center gap-2 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={editProfileForm.share_email}
+                          onChange={(e) =>
+                            setEditProfileForm({ ...editProfileForm, share_email: e.target.checked })
+                          }
+                        />
+                        <span>Tampilkan Email ({editProfileForm.email || '-'})</span>
+                      </label>
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteOwnProfile(editProfileForm.id)}
+                        className="px-4 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs sm:text-sm font-bold inline-flex items-center gap-1.5"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                        <span>Hapus Akun / Data Profil</span>
+                      </button>
+
+                      <div className="flex gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setIsEditingProfile(false)}
+                          className="px-4 py-2 rounded-xl border border-slate-300 text-sm font-medium"
+                        >
+                          Batal
+                        </button>
+                        <button
+                          type="submit"
+                          className="px-5 py-2 rounded-xl bg-[#0B1F3A] text-[#F3D46B] text-sm font-bold"
+                        >
+                          Simpan Perubahan
+                        </button>
+                      </div>
+                    </div>
+                  </form>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {activePage === 'gallery' && (
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wider text-[#B88D1B]">
+                Dokumentasi Visual
+              </span>
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B1F3A]">
+                Galeri Foto Kenangan SMPN 1 Cisaga
+              </h1>
+              <p className="text-sm text-slate-600 mt-1">
+                Foto kenangan berdasarkan angkatan, masa sekolah, reuni, kegiatan, dan pertemuan lintas angkatan.
+              </p>
+            </div>
+
+            <form
+              onSubmit={handleAddGalleryItem}
+              className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4"
+            >
+              <h2 className="font-bold text-[#0B1F3A] flex items-center gap-2">
+                <Upload className="w-4 h-4 text-[#D4AF37]" />
+                <span>Unggah Foto Kenangan Baru (Langsung Tampil)</span>
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <input
+                  type="text"
+                  required
+                  value={newGalleryTitle}
+                  onChange={(e) => setNewGalleryTitle(e.target.value)}
+                  placeholder="Judul foto / momen"
+                  className="rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
+                />
+                <select
+                  value={newGalleryCategory}
+                  onChange={(e) => setNewGalleryCategory(e.target.value)}
+                  className="rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white"
+                >
+                  <option value="Foto Masa Sekolah">Foto Masa Sekolah</option>
+                  <option value="Foto Reuni">Foto Reuni</option>
+                  <option value="Foto Kegiatan">Foto Kegiatan</option>
+                  <option value="Pertemuan Lintas Angkatan">Pertemuan Lintas Angkatan</option>
+                </select>
+                <select
+                  value={newGalleryYear}
+                  onChange={(e) => setNewGalleryYear(e.target.value)}
+                  className="rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white"
+                >
+                  <option value="ALL">Lintas Angkatan / Umum</option>
+                  {sortedCohorts.map((c) => (
+                    <option key={c.id} value={c.graduation_year}>
+                      Angkatan {c.graduation_year}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
+                <input
+                  type="text"
+                  required
+                  value={newGalleryCaption}
+                  onChange={(e) => setNewGalleryCaption(e.target.value)}
+                  placeholder="Keterangan foto kenangan..."
+                  className="sm:col-span-2 rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
+                />
+                <label className="cursor-pointer px-4 py-2 rounded-xl border border-dashed border-[#0B1F3A] text-xs font-semibold text-[#0B1F3A] hover:bg-slate-50 text-center">
+                  <span>{newGalleryPhotoPreview ? 'Foto Terpilih ✓' : 'Pilih File Foto (Opsional)'}</span>
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    onChange={handleGalleryPhotoUpload}
+                    className="hidden"
+                  />
+                </label>
+              </div>
+
+              <div className="flex justify-end">
+                <button
+                  type="submit"
+                  className="px-5 py-2.5 rounded-xl bg-[#0B1F3A] text-[#F3D46B] font-bold text-sm hover:bg-[#13335E] transition"
+                >
+                  Publikasikan Foto ke Galeri
+                </button>
+              </div>
+            </form>
+
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap gap-2">
+                {[
+                  'Semua',
+                  'Foto Masa Sekolah',
+                  'Foto Reuni',
+                  'Foto Kegiatan',
+                  'Pertemuan Lintas Angkatan'
+                ].map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setGalleryFilterCategory(cat)}
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition ${
+                      galleryFilterCategory === cat
+                        ? 'bg-[#0B1F3A] text-[#F3D46B]'
+                        : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+
+              <select
+                value={galleryFilterYear}
+                onChange={(e) => setGalleryFilterYear(e.target.value)}
+                className="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold"
+              >
+                <option value="ALL">Semua Angkatan</option>
+                <option value="CROSS">Lintas Angkatan</option>
+                {sortedCohorts.map((c) => (
+                  <option key={c.id} value={String(c.graduation_year)}>
+                    Angkatan {c.graduation_year}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {visibleGallery.map((item) => (
+                <div
+                  key={item.id}
+                  className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden flex flex-col justify-between"
+                >
+                  <div>
+                    {item.photo_url ? (
+                      <img
+                        src={item.photo_url}
+                        alt={item.title}
+                        className="h-48 w-full object-cover"
+                      />
+                    ) : (
+                      <div className="h-48 bg-gradient-to-br from-[#0B1F3A] via-[#143766] to-[#1D4E8F] flex flex-col items-center justify-center p-5 text-center text-white">
+                        <ImageIcon className="w-9 h-9 text-[#F3D46B] mb-2" />
+                        <span className="text-xs font-bold px-3 py-1 rounded-full bg-white/10 text-amber-200">
+                          {item.category}
+                        </span>
+                        <span className="text-xs text-slate-200 mt-2">
+                          {item.graduation_year ? `Angkatan ${item.graduation_year}` : 'Pertemuan Lintas Angkatan'}
+                        </span>
+                      </div>
+                    )}
+                    <div className="p-5">
+                      <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-[#B88D1B] mb-1">
+                        <span>{item.category}</span>
+                        <span>{item.created_at}</span>
+                      </div>
+                      <h3 className="font-bold text-base text-[#0B1F3A]">{item.title}</h3>
+                      <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                        {item.caption}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-xs">
+                    <span className="text-slate-500 truncate">Oleh: {item.uploaded_by}</span>
+                    <button
+                      type="button"
+                      onClick={() => setReportModal({ type: 'Galeri', title: item.title })}
+                      className="text-slate-500 hover:text-red-600 inline-flex items-center gap-1 font-medium shrink-0"
+                    >
+                      <Flag className="w-3.5 h-3.5" />
+                      <span>Laporkan</span>
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {activePage === 'stories' && (
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wider text-[#B88D1B]">
+                Jejak Pena Lintas Generasi
+              </span>
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B1F3A]">
+                Cerita Alumni SMPN 1 Cisaga
+              </h1>
+              <p className="text-sm text-slate-600 mt-1">
+                Bagikan kenangan masa sekolah, perjalanan hidup, pengalaman reuni, atau pesan untuk teman seangkatan.
+              </p>
+            </div>
+
+            <form
+              onSubmit={handleSaveStory}
+              className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4"
+            >
+              <h2 className="font-bold text-[#0B1F3A] flex items-center gap-2">
+                <BookOpen className="w-4 h-4 text-[#D4AF37]" />
+                <span>{editingStoryId ? 'Edit Cerita Anda' : 'Tulis Cerita Baru'}</span>
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <input
+                  type="text"
+                  required
+                  value={newStoryTitle}
+                  onChange={(e) => setNewStoryTitle(e.target.value)}
+                  placeholder="Judul cerita"
+                  className="sm:col-span-2 rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
+                />
+                <select
+                  value={newStoryCategory}
+                  onChange={(e) => setNewStoryCategory(e.target.value)}
+                  className="rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white"
+                >
+                  <option value="Kenangan Masa Sekolah">Kenangan Masa Sekolah</option>
+                  <option value="Cerita Perjalanan Hidup">Cerita Perjalanan Hidup</option>
+                  <option value="Pengalaman Reuni">Pengalaman Reuni</option>
+                  <option value="Pesan untuk Teman Seangkatan">Pesan untuk Teman Seangkatan</option>
+                </select>
+              </div>
+
+              <div className="flex items-center gap-3">
+                <label className="text-xs font-semibold text-slate-600">Angkatan Penulis:</label>
+                <select
+                  value={newStoryYear}
+                  onChange={(e) => setNewStoryYear(e.target.value)}
+                  className="rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-semibold bg-white"
+                >
+                  {sortedCohorts.map((c) => (
+                    <option key={c.id} value={c.graduation_year}>
+                      Angkatan {c.graduation_year}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <textarea
+                rows={4}
+                required
+                value={newStoryContent}
+                onChange={(e) => setNewStoryContent(e.target.value)}
+                placeholder="Ceritakan pengalaman berkesan Anda..."
+                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+              />
+
+              <div className="flex justify-end gap-2">
+                {editingStoryId && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEditingStoryId(null);
+                      setNewStoryTitle('');
+                      setNewStoryContent('');
+                    }}
+                    className="px-4 py-2 rounded-xl border border-slate-300 text-sm"
+                  >
+                    Batal
+                  </button>
+                )}
+                <button
+                  type="submit"
+                  className="px-5 py-2.5 rounded-xl bg-[#0B1F3A] text-[#F3D46B] font-bold text-sm hover:bg-[#13335E]"
+                >
+                  {editingStoryId ? 'Simpan Perubahan Cerita' : 'Publikasikan Cerita'}
+                </button>
+              </div>
+            </form>
+
+            <div className="space-y-4">
+              {stories.map((st) => {
+                const isOwner = st.author_id === currentUser.id;
+                return (
+                  <article
+                    key={st.id}
+                    className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-3"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="px-3 py-1 rounded-full bg-amber-100 text-[#0B1F3A] text-xs font-bold">
+                        {st.category} • Angkatan {st.graduation_year}
+                      </span>
+                      <span className="text-xs text-slate-400">{st.created_at}</span>
+                    </div>
+                    <h3 className="text-lg font-extrabold text-[#0B1F3A]">{st.title}</h3>
+                    <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-line">
+                      {st.content}
+                    </p>
+                    <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <span className="font-semibold text-slate-600">Penulis: {st.author_name}</span>
+                      <div className="flex items-center gap-3">
+                        {isOwner && (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() => handleEditStory(st)}
+                              className="text-[#0B1F3A] hover:underline font-semibold inline-flex items-center gap-1"
+                            >
+                              <Edit3 className="w-3.5 h-3.5" /> Edit
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteStory(st)}
+                              className="text-red-600 hover:underline font-semibold inline-flex items-center gap-1"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" /> Hapus
+                            </button>
+                          </>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => setReportModal({ type: 'Cerita', title: st.title })}
+                          className="text-slate-500 hover:text-red-600 inline-flex items-center gap-1"
+                        >
+                          <Flag className="w-3.5 h-3.5" /> Laporkan
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {activePage === 'events' && (
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wider text-[#B88D1B]">
+                Agenda & Informasi Resmi
+              </span>
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B1F3A]">
+                Agenda Reuni & Pengumuman Alumni
+              </h1>
+            </div>
+
+            <div className="space-y-5">
+              {events.map((evt) => (
+                <div
+                  key={evt.id}
+                  className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs grid grid-cols-1 md:grid-cols-12 gap-6 items-center"
+                >
+                  <div className="md:col-span-4 h-44 rounded-xl bg-gradient-to-br from-[#0B1F3A] to-[#19427A] text-white p-4 flex flex-col items-center justify-center text-center border border-[#D4AF37]/40">
+                    <Calendar className="w-8 h-8 text-[#F3D46B] mb-2" />
+                    <p className="text-xs font-bold text-amber-200">{evt.event_date}</p>
+                    <p className="text-[11px] text-slate-200 mt-1">{evt.photo_caption}</p>
+                  </div>
+                  <div className="md:col-span-8 space-y-2.5">
+                    <h2 className="text-xl font-extrabold text-[#0B1F3A]">{evt.title}</h2>
+                    <div className="flex flex-wrap gap-4 text-xs text-slate-600">
+                      <span className="inline-flex items-center gap-1">
+                        <Clock className="w-4 h-4 text-[#D4AF37]" /> {evt.event_date} ({evt.event_time})
+                      </span>
+                      <span className="inline-flex items-center gap-1">
+                        <MapPin className="w-4 h-4 text-[#D4AF37]" /> {evt.location}
+                      </span>
+                    </div>
+                    <p className="text-xs font-semibold text-[#0B1F3A]">
+                      Penyelenggara: {evt.organizer}
+                    </p>
+                    <p className="text-sm text-slate-700 leading-relaxed">{evt.description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4">
+              <h2 className="text-lg font-extrabold text-[#0B1F3A] flex items-center gap-2">
+                <Megaphone className="w-5 h-5 text-[#D4AF37]" />
+                <span>Papan Pengumuman</span>
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {announcements.map((a) => (
+                  <div key={a.id} className="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
+                      <span className="font-bold text-[#0B1F3A]">{a.title}</span>
+                      <span>{a.date}</span>
+                    </div>
+                    <p className="text-xs sm:text-sm text-slate-700">{a.content}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {activePage === 'admin' && (
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-6">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-wider text-[#B88D1B]">
+                  Moderasi & Manajemen Portal
+                </span>
+                <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B1F3A] flex items-center gap-2">
+                  <ShieldCheck className="w-7 h-7 text-[#D4AF37]" />
+                  <span>Panel Admin ALUMNI SMPN 1 CISAGA</span>
+                </h1>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-semibold text-slate-600">Simulasi Peran:</span>
+                {['Super Admin', 'Admin Pengelola'].map((role) => (
+                  <button
+                    key={role}
+                    type="button"
+                    onClick={() => {
+                      setAdminActiveRole(role);
+                      setAdminLoggedIn(true);
+                      showToast(`Beralih ke peran ${role}.`);
+                    }}
+                    className={`px-3.5 py-1.5 rounded-xl text-xs font-bold ${
+                      adminActiveRole === role && adminLoggedIn
+                        ? 'bg-[#0B1F3A] text-[#F3D46B]'
+                        : 'bg-white border border-slate-300 text-slate-700'
+                    }`}
+                  >
+                    {role}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {!adminLoggedIn ? (
+              <div className="max-w-md mx-auto bg-white rounded-2xl p-6 border border-slate-200 shadow-md space-y-4">
+                <h2 className="font-bold text-lg text-[#0B1F3A]">Login Khusus Admin (Email OTP)</h2>
+                <input
+                  type="email"
+                  value={adminOtpEmail}
+                  onChange={(e) => setAdminOtpEmail(e.target.value)}
+                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAdminOtpSent(true);
+                    setAdminLoggedIn(true);
+                    showToast('Login admin terverifikasi melalui Email OTP.');
+                  }}
+                  className="w-full py-2.5 rounded-xl bg-[#0B1F3A] text-[#F3D46B] font-bold text-sm"
+                >
+                  {adminOtpSent ? 'Verifikasi OTP & Masuk' : 'Kirim Kode OTP / Magic Link'}
+                </button>
+              </div>
+            ) : (
+              <>
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                  <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+                    <p className="text-xs text-slate-500 font-semibold">Total Alumni</p>
+                    <p className="text-2xl font-extrabold text-[#0B1F3A] mt-1">{profiles.length}</p>
+                  </div>
+                  <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+                    <p className="text-xs text-slate-500 font-semibold">Total Angkatan</p>
+                    <p className="text-2xl font-extrabold text-[#0B1F3A] mt-1">{cohorts.length}</p>
+                  </div>
+                  <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+                    <p className="text-xs text-slate-500 font-semibold">Foto Galeri / Cerita</p>
+                    <p className="text-2xl font-extrabold text-[#0B1F3A] mt-1">
+                      {gallery.length} / {stories.length}
+                    </p>
+                  </div>
+                  <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+                    <p className="text-xs text-slate-500 font-semibold">Laporan Konten</p>
+                    <p className="text-2xl font-extrabold text-amber-700 mt-1">{reports.length}</p>
+                  </div>
+                </div>
+
+                <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-3">
+                  <h2 className="font-bold text-[#0B1F3A]">Statistik Alumni Setiap Angkatan</h2>
+                  <div className="flex flex-wrap gap-2.5">
+                    {sortedCohorts.map((c) => (
+                      <div
+                        key={c.id}
+                        className="px-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs flex items-center gap-2"
+                      >
+                        <span className="font-extrabold text-[#0B1F3A]">Angkatan {c.graduation_year}:</span>
+                        <span className="font-semibold text-amber-700">
+                          {cohortCounts[c.graduation_year] || 0} alumni
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <form
+                    onSubmit={handleAddEvent}
+                    className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-3"
+                  >
+                    <h2 className="font-bold text-[#0B1F3A]">Buat Agenda Reuni</h2>
+                    <input
+                      type="text"
+                      required
+                      value={newEventTitle}
+                      onChange={(e) => setNewEventTitle(e.target.value)}
+                      placeholder="Nama kegiatan reuni"
+                      className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
+                    />
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <input
+                        type="date"
+                        required
+                        value={newEventDate}
+                        onChange={(e) => setNewEventDate(e.target.value)}
+                        className="rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
+                      />
+                      <input
+                        type="text"
+                        required
+                        value={newEventLocation}
+                        onChange={(e) => setNewEventLocation(e.target.value)}
+                        placeholder="Lokasi kegiatan"
+                        className="rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
+                      />
+                    </div>
+                    <input
+                      type="text"
+                      value={newEventOrganizer}
+                      onChange={(e) => setNewEventOrganizer(e.target.value)}
+                      placeholder="Penyelenggara (opsional)"
+                      className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
+                    />
+                    <textarea
+                      rows={2}
+                      value={newEventDesc}
+                      onChange={(e) => setNewEventDesc(e.target.value)}
+                      placeholder="Keterangan kegiatan"
+                      className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
+                    />
+                    <button
+                      type="submit"
+                      className="px-4 py-2 rounded-xl bg-[#0B1F3A] text-[#F3D46B] text-sm font-bold"
+                    >
+                      Simpan Agenda Reuni
+                    </button>
+                  </form>
+
+                  <form
+                    onSubmit={handleAddAnnouncement}
+                    className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-3"
+                  >
+                    <h2 className="font-bold text-[#0B1F3A]">Buat Pengumuman</h2>
+                    <input
+                      type="text"
+                      required
+                      value={newAnnTitle}
+                      onChange={(e) => setNewAnnTitle(e.target.value)}
+                      placeholder="Judul pengumuman"
+                      className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
+                    />
+                    <textarea
+                      rows={4}
+                      required
+                      value={newAnnContent}
+                      onChange={(e) => setNewAnnContent(e.target.value)}
+                      placeholder="Isi pengumuman untuk keluarga besar alumni..."
+                      className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
+                    />
+                    <button
+                      type="submit"
+                      className="px-4 py-2 rounded-xl bg-[#D4AF37] text-[#0B1F3A] text-sm font-bold"
+                    >
+                      Publikasikan Pengumuman
+                    </button>
+                  </form>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-3">
+                    <h2 className="font-bold text-[#0B1F3A]">Laporan Konten ({reports.length})</h2>
+                    {reports.map((r) => (
+                      <div
+                        key={r.id}
+                        className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3 text-xs"
+                      >
+                        <div>
+                          <p className="font-bold text-[#0B1F3A]">
+                            [{r.target_type}] {r.target_title}
+                          </p>
+                          <p className="text-slate-600 mt-0.5">Alasan: {r.reason}</p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setReports((prev) => prev.filter((item) => item.id !== r.id));
+                            showToast('Laporan telah ditinjau & diselesaikan.');
+                          }}
+                          className="px-3 py-1.5 rounded-lg bg-[#0B1F3A] text-amber-200 font-semibold shrink-0"
+                        >
+                          Selesaikan
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-3">
+                    <h2 className="font-bold text-[#0B1F3A]">Akun & Peran Admin</h2>
+                    <div className="space-y-2 text-xs">
+                      {admins.map((adm) => (
+                        <div
+                          key={adm.id}
+                          className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between"
+                        >
+                          <div>
+                            <p className="font-bold text-[#0B1F3A]">{adm.name}</p>
+                            <p className="text-slate-500">{adm.email}</p>
+                          </div>
+                          <span className="px-2.5 py-1 rounded-full bg-[#0B1F3A] text-[#F3D46B] font-bold">
+                            {adm.role}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+
+                    {adminActiveRole === 'Super Admin' ? (
+                      <form onSubmit={handleAddAdminRole} className="flex flex-wrap gap-2 pt-2">
+                        <input
+                          type="email"
+                          required
+                          value={newAdminEmail}
+                          onChange={(e) => setNewAdminEmail(e.target.value)}
+                          placeholder="Email calon admin"
+                          className="flex-1 min-w-[180px] rounded-xl border border-slate-300 px-3 py-1.5 text-xs"
+                        />
+                        <select
+                          value={newAdminRole}
+                          onChange={(e) => setNewAdminRole(e.target.value)}
+                          className="rounded-xl border border-slate-300 px-2.5 py-1.5 text-xs bg-white"
+                        >
+                          <option value="Admin Pengelola">Admin Pengelola</option>
+                          <option value="Super Admin">Super Admin</option>
+                        </select>
+                        <button
+                          type="submit"
+                          className="px-3.5 py-1.5 rounded-xl bg-[#0B1F3A] text-[#F3D46B] text-xs font-bold"
+                        >
+                          Tambah Admin
+                        </button>
+                      </form>
+                    ) : (
+                      <p className="text-xs text-amber-700 bg-amber-50 p-2.5 rounded-lg">
+                        Peran Admin Pengelola dapat mengelola konten & agenda. Penambahan akun admin khusus Super Admin.
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </>
+            )}
+          </div>
+        )}
+
+        {activePage === 'guide' && (
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wider text-[#B88D1B]">
+                Dokumentasi Teknis Produksi
+              </span>
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B1F3A] flex items-center gap-2">
+                <Database className="w-7 h-7 text-[#D4AF37]" />
+                <span>Struktur Proyek, Supabase & Deployment Vercel</span>
+              </h1>
+              <p className="text-sm text-slate-600 mt-1">
+                Skrip SQL lengkap (tabel, indeks, relasi, dan kebijakan RLS) tersedia pada file{' '}
+                <code className="bg-slate-200 px-1.5 py-0.5 rounded text-xs">
+                  supabase_setup_and_guide.sql
+                </code>
+                .
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-2.5 text-xs sm:text-sm">
+                <h2 className="font-bold text-base text-[#0B1F3A]">1. Struktur Folder Proyek (Vite + React + TS)</h2>
+                <pre className="bg-[#0B1F3A] text-amber-100 p-4 rounded-xl overflow-x-auto text-xs leading-relaxed">
+{`alumni-smpn1-cisaga/
+├── .env.example
+├── index.html
+├── package.json
+├── public/
+│   ├── 1001952294.png
+│   └── 1001951461.png
+├── src/
+│   ├── lib/
+│   │   └── supabaseClient.ts
+│   ├── App.tsx
+│   └── main.tsx
+└── supabase/
+    └── migrations/
+        └── 001_init_alumni_smpn1_cisaga.sql`}
+                </pre>
+              </div>
+
+              <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-3 text-xs sm:text-sm">
+                <h2 className="font-bold text-base text-[#0B1F3A]">2. File .env.example & Konfigurasi</h2>
+                <pre className="bg-[#0B1F3A] text-emerald-200 p-4 rounded-xl overflow-x-auto text-xs leading-relaxed">
+{`# Gunakan hanya ANON / PUBLISHABLE KEY di frontend
+# JANGAN pernah menaruh service_role key di kode frontend
+VITE_SUPABASE_URL=https://YOUR-PROJECT-REF.supabase.co
+VITE_SUPABASE_ANON_KEY=your_supabase_anon_public_key`}
+                </pre>
+                <div className="space-y-1.5 text-slate-700">
+                  <p>
+                    <strong>Supabase Auth:</strong> Aktifkan <em>Email OTP / Magic Link</em> di{' '}
+                    <em>Authentication → Providers → Email</em>.
+                  </p>
+                  <p>
+                    <strong>Supabase Storage:</strong> Buat 3 bucket publik untuk baca foto:{' '}
+                    <code>alumni-profiles</code>, <code>cohort-photos</code>, dan{' '}
+                    <code>alumni-gallery</code>.
+                  </p>
+                  <p>
+                    <strong>Vercel Deploy:</strong> Hubungkan repositori GitHub ke Vercel, isi{' '}
+                    <code>VITE_SUPABASE_URL</code> dan <code>VITE_SUPABASE_ANON_KEY</code> pada{' '}
+                    <em>Environment Variables</em>, lalu jalankan <code>npm run build</code>.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </main>
+
+      {/* FOOTER RESMI */}
+      <footer className="bg-[#0B1F3A] text-slate-200 border-t-4 border-[#D4AF37]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-12 gap-8">
+          <div className="md:col-span-5 space-y-3">
+            <div className="flex items-center gap-3">
+              <SchoolLogo size={48} />
+              <div>
+                <p className="font-extrabold text-white text-base">ALUMNI SMPN 1 CISAGA</p>
+                <p className="text-xs text-[#F3D46B] italic">
+                  &ldquo;Satu Almamater, Beribu Kenangan, Tetap Bersaudara.&rdquo;
+                </p>
+              </div>
+            </div>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Portal silaturahmi digital alumni lintas angkatan SMP Negeri 1 Cisaga, Kabupaten Ciamis, Provinsi Jawa Barat.
+            </p>
+          </div>
+
+          <div className="md:col-span-4 space-y-2 text-xs sm:text-sm">
+            <h3 className="font-bold text-[#F3D46B] uppercase tracking-wider text-xs">
+              Navigasi Cepat
+            </h3>
+            <div className="grid grid-cols-2 gap-1.5">
+              {navItems.slice(0, 8).map((n) => (
+                <button
+                  key={n.id}
+                  type="button"
+                  onClick={() => setActivePage(n.id)}
+                  className="text-left text-slate-300 hover:text-[#F3D46B] transition"
+                >
+                  • {n.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="md:col-span-3 space-y-2 text-xs sm:text-sm">
+            <h3 className="font-bold text-[#F3D46B] uppercase tracking-wider text-xs">
+              Pengembang & Kontak
+            </h3>
+            <div className="flex items-center gap-3 pt-1">
+              <DeveloperAvatar size={44} />
+              <div>
+                <p className="font-bold text-white text-sm">Eti, S.Pd.SD</p>
+                <p className="text-xs text-amber-200">Pengembang Portal Alumni</p>
+              </div>
+            </div>
+            <p className="text-slate-300 pt-1">Sekretariat Alumni SMPN 1 Cisaga</p>
+            <p className="text-slate-300">Kec. Cisaga, Kab. Ciamis, Jawa Barat</p>
+            <p className="text-amber-200 font-medium">redaksi.alumni@smpn1cisaga-portal.id</p>
+          </div>
+        </div>
+
+        <div className="bg-[#071426] py-4 px-4 text-center text-xs text-slate-400 border-t border-white/10">
+          © {new Date().getFullYear()} ALUMNI SMPN 1 CISAGA • Dikembangkan oleh Eti, S.Pd.SD.
+        </div>
+      </footer>
+    </div>
+  );
+}
+```
